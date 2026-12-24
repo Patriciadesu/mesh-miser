@@ -1,10 +1,11 @@
 """Check item names and sizes in a GLB:  python -I check_glb.py final.glb spec.json      (needs numpy)
 spec.json: {"stove": {"box": [xmin,ymin,zmin,xmax,ymax,zmax], "tolerance": 0.12}, ...}  metres, Z up, null = not checked, default tolerance 0.06.
+Optional "_max_triangles": 180000 sets a limit for the whole file.
 An object belongs to the item with the longest name that its own name starts with; children inherit it."""
 import sys,json,struct
 import numpy as np
 b=open(sys.argv[1],'rb').read(); n=struct.unpack('<I',b[12:16])[0]; J=json.loads(b[20:20+n]); B=b[28+n:]
-spec=json.load(open(sys.argv[2],encoding='utf-8'))
+spec=json.load(open(sys.argv[2],encoding='utf-8'));most=spec.pop('_max_triangles',None)
 I={k:v['box'] for k,v in spec.items()};loose={k:v['tolerance'] for k,v in spec.items() if 'tolerance' in v}
 def acc(i):
     a=J['accessors'][i];v=J['bufferViews'][a['bufferView']];o=v.get('byteOffset',0)+a.get('byteOffset',0);s=v.get('byteStride',12)
@@ -34,4 +35,5 @@ for k,e in I.items():
     print('CHECK',k,'PASS' if d<=t else 'FAIL','off %.3f (limit %.2f)'%(d,t),'box',[round(float(x),2) for x in g],'tris',T[k])
 if other: print('names that match no item:',sorted(other)[:10])
 print('INFO tris',sum(T.values()),'objects',cnt,'materials',len(J.get('materials',[])),'images',len(J.get('images',[])),'bytes',len(b))
+if most and sum(T.values())>most: print('CHECK triangles FAIL over the limit of',most,'- largest items:',sorted(T,key=T.get)[-3:][::-1]);ok=False
 print('RESULT','ALL PASS' if ok else 'NOT PASSED')

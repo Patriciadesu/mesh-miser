@@ -4,7 +4,7 @@ Fill in every `<...>` and send the text below the line as ONE message. `<ext>` i
 
 ---
 
-# The room
+# The room (or scene, asset, character)
 Make <style and mood in one or two sentences, with the main colours and materials>.
 Metres, Z up, X right, Y into the room. <Which sides are open.> It will be seen from <views, for example above and eye level>, with close views of <the most important places>.
 

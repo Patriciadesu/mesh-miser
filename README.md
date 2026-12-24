@@ -1,8 +1,8 @@
 # one-shot-3d-room
 
-An agent skill that makes a detailed 3D room as a GLB file from one brief, in **Sculta** or **Blender**, with very few AI turns.
+An agent skill that makes a detailed 3D room, outdoor scene, asset or simple character as a GLB file from one brief, in **Sculta** or **Blender**, with very few AI turns.
 
-สกิลสำหรับให้ AI สร้างห้อง 3D แบบละเอียดเป็นไฟล์ GLB จากโจทย์ครั้งเดียว ใช้ได้ทั้ง **Sculta** และ **Blender** และใช้ token น้อยลงมาก
+สกิลสำหรับให้ AI สร้างห้อง ฉากวิว สิ่งของ หรือตัวละครอย่างง่ายแบบ 3D เป็นไฟล์ GLB จากโจทย์ครั้งเดียว ใช้ได้ทั้ง **Sculta** และ **Blender** และใช้ token น้อยลงมาก
 
 ![The same kitchen made with Blender and with Sculta, seen from eye level](images/kitchen_eye.jpg)
 ![The same two kitchens, close to the island](images/kitchen_island.jpg)
@@ -26,9 +26,19 @@ The kitchen in the pictures, both made with this method:
 | Making time / เวลาสร้าง | 10:19 | **8:43** |
 | GLB size / ขนาดไฟล์ | **12.4 MB** | 18.8 MB |
 
-One try per room, scored by AI judges who did not see the tool names. In the normal way the maker could also look at pictures while working. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
+Outside rooms / นอกจากห้อง (looks 0-10, tokens):
 
-ทดลองห้องละครั้งเดียว และให้ AI เป็นกรรมการโดยปิดชื่อเครื่องมือ แบบปกติผู้สร้างได้ดูรูประหว่างทำด้วย ตัวเลขจึงเป็นแนวทาง ไม่ใช่ข้อสรุปตายตัว
+| | Blender 5.3.1 | Sculta 0.5.0 |
+|---|---:|---:|
+| Valley scene / ฉากหุบเขา | **8**, 219,254 | 6, 517,652 |
+| Scooter / สกูตเตอร์ | **8**, 303,201 | 6, 232,851 |
+| Character, still model / ตัวละคร (โมเดลนิ่ง) | **6**, 266,068 | 5, 486,027 |
+
+![Valley, scooter and character made with Blender (left) and Sculta (right)](images/beyond_rooms.jpg)
+
+One try per model, scored by AI judges who did not see the tool names. In the normal way the maker could also look at pictures while working. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
+
+ทดลองงานละครั้งเดียว และให้ AI เป็นกรรมการโดยปิดชื่อเครื่องมือ แบบปกติผู้สร้างได้ดูรูประหว่างทำด้วย ตัวเลขจึงเป็นแนวทาง ไม่ใช่ข้อสรุปตายตัว
 
 ## Install / ติดตั้ง
 

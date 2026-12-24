@@ -39,6 +39,26 @@ Visible faults, Blender: burnt-out stove glow, plain fridge, bare wall, scattere
 
 In the normal way the maker could look at pictures and improve the room. Other judges scored that round (Blender 8.7 / 8.6, Sculta 6.9 / 6.8), so do not compare those scores with the table.
 
+## Not a room: valley, scooter, character
+
+One brief each, made once per tool with this method. The makers saw no pictures.
+
+| | Valley, Blender | Valley, Sculta | Scooter, Blender | Scooter, Sculta | Character, Blender | Character, Sculta |
+|---|---:|---:|---:|---:|---:|---:|
+| Looks, 0 to 10 | 8 | 6 | 8 | 6 | 6 | 5 |
+| Detail, 0 to 10 | 8 | 6 | 8 | 7 | 6 | 5 |
+| All tokens | 219,254 | 517,652 | 303,201 | 232,851 | 266,068 | 486,027 |
+| Builds | 1 | 3 | 2 | 2 | 2 | 4 |
+| Making time | 11:26 | 14:14 | 10:22 | 6:55 | 8:40 | 9:51 |
+| Rebuild time | 30.5 s | 1.1 s | 2.2 s | 0.9 s | 2.7 s | 0.9 s |
+| Peak memory | 837 MB | 194 MB | 236 MB | 188 MB | 257 MB | 190 MB |
+| GLB size | 27.3 MB | 6.3 MB | 3.3 MB | 5.3 MB | 3.5 MB | 2.0 MB |
+| Triangles | 649,147 | 582,900 | 134,410 | 124,102 | 187,020 | 88,118 |
+
+All three judges preferred the Blender version each time. They called the Blender valley and scooter usable as they are, and the other four usable with fixes. Blender's second builds, for the scooter and the character, only brought the triangles under the limit. Sculta's extra builds came from macros used after `|`, steep `sheet` surfaces and hair locks that meet at the crown; the language page now warns about them, but that has not been tested again.
+
+The character is a still model. Its bones, moves and anime look were added later in the web viewer, the same way for both.
+
 ## What saved the tokens
 
 1. Whole brief in the first message, with a correct one-page language guide.
@@ -52,4 +72,5 @@ In the normal way the maker could look at pictures and improve the room. Other j
 - The judges were three AI judges of the same model family. Tool names were hidden from them.
 - The PC was running other work, so times are approximate.
 - Token totals are not a price. Cached tokens cost less.
-- Two rooms only. Characters, animation and outdoor scenes were not tested.
+- Two rooms, one valley, one scooter and one character. Animation inside the tools was not tested.
+- Judges gave whole numbers for the last three, so do not compare them closely with the rooms.
