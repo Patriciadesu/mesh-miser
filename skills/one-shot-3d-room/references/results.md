@@ -2,7 +2,23 @@
 
 December 2026. Maker: Claude Opus 5.6. Sculta 0.5.0, Blender 5.3.1 unless stated.
 
-## Scooter, character and valley, four ways (Blender 5.3.1)
+## Latest round: scooter and valley again, with changed looks rules (Blender 5.3.1)
+
+Five entries per job, three new blind judges. "Earlier rules" and "changed rules" are two revisions of this skill; the working steps are the same. Compare scores only inside one round.
+
+| | No skill | Skill, earlier rules | Skill, changed rules | Skill's page + blender-skills | blender-skills |
+|---|---:|---:|---:|---:|---:|
+| Scooter: looks / detail | 6.5 / 7 | 8 / 8.5 | 7.5 / 7.5 | **8.5 / 8.5** | 7.5 / 7.5 |
+| Scooter: all tokens | 931,100 | 472,930 | **451,638** | 599,836 | 1,610,555 |
+| Valley: looks / detail | 7.5 / 8.5 | 7 / 8 | 7.5 / 8.5 | 7 / 7.5 | **8.5 / 8.5** |
+| Valley: all tokens | 2,262,773 | **570,851** | 621,478 | 658,194 | 1,951,162 |
+
+- **Valley: the changed mountain rules helped.** It now scores the same as no skill with 73% fewer tokens; two of the three judges still ranked no skill just above it. blender-skills stays clearly ahead on looks, with three times the tokens. Left: mountains like smooth cones with drawn crack lines, pines like stacked tubes with bare tips.
+- **Scooter: the changed panel rules did not help.** All three judges ranked the scooter made with the earlier rules higher. One try each, so this can be luck, but there was no reason to keep them.
+- After this round the scooter rules went back close to the earlier ones, and lines about pines, mountains that are too smooth, and loose ends were added. **These last edits have not been tested.**
+- Making time: scooter 10:02, valley 17:27.
+
+## Scooter, character and valley, four ways, the round before
 
 The same request without any skill, with this skill, with this skill's page plus the matching craft pages of [blender-skills](https://github.com/arjun988/blender-skills) v1.3.0 (about 30 KB of extra reading, same limits on turns), and with blender-skills alone (read from a folder). The makers could look at pictures.
 
@@ -17,8 +33,8 @@ The same request without any skill, with this skill, with this skill's page plus
 | All three, tokens | 4,300,457 | **1,507,998** (-65%) | 1,758,576 (-59%) | 5,774,320 (+34%) |
 
 - Objects and characters: the skill used about half the tokens of no skill or less, and scored higher. All three judges gave it the best looks score for the character.
-- The extra craft pages cost 8% to 27% more tokens than the skill alone. They helped the scooter a little (curved leg shield, trim lines, vents) and did not help the character or the valley. The useful points from the scooter are now in the skill.
-- **Valley: still the weak spot.** Both short ways lost to no skill and to blender-skills. The judges called the mountains lumpy or melted: too much noise pushed into the mesh. The mountain rules were changed again after this test, after what the best valley did, and **the changed rules have not been tested**. The same goes for the new lines on panels, dials, doors and trees.
+- The extra craft pages cost 8% to 27% more tokens than the skill alone. They helped the scooter a little (curved leg shield, trim lines, vents) and did not help the character or the valley.
+- **Valley: still the weak spot.** Both short ways lost to no skill and to blender-skills. The judges called the mountains lumpy or melted: too much noise pushed into the mesh. The mountain rules were changed after this test, after what the best valley did; see the latest round above.
 - An earlier round with the revision before this one: scooter 495,021 tokens, valley 594,766, so the token saving repeats.
 - Making time: scooter 10:33, character 10:15, valley 14:09. Without a skill 11:39, 10:49 and 52:02 (interrupted, so its time and tokens are less certain).
 - The looks rules were written from faults seen in earlier tries of the same three jobs. A new job would be a harder test.

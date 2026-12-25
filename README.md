@@ -14,20 +14,20 @@ Same request, Claude Opus 5.6, Blender 5.3.1. Looks and detail are 0 to 10, the 
 
 | | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | This skill's page + blender-skills / ใช้ร่วมกัน | [blender-skills](https://github.com/arjun988/blender-skills) |
 |---|---:|---:|---:|---:|
-| Scooter, looks / detail | 7 / 7 | 8 / 8.5 | **8.5 / 8.5** | 7.5 / 7.5 |
-| Scooter, tokens | 931,100 | **472,930** (-49%) | 599,836 | 1,610,555 |
+| Scooter, looks / detail | 6.5 / 7 | 7.5 / 7.5 | **8.5 / 8.5** | 7.5 / 7.5 |
+| Scooter, tokens | 931,100 | **451,638** (-51%) | 599,836 | 1,610,555 |
 | Character, looks / detail | 7.5 / 8 | **8 / 8** | 7 / 7 | 7 / 7.5 |
 | Character, tokens | 1,106,584 | **464,217** (-58%) | 500,546 | 2,212,603 |
-| Valley, looks / detail | 7.5 / 8.5 | 7 / 8 | 7 / 7.5 | **8.5 / 8.5** |
-| Valley, tokens | 2,262,773 | **570,851** (-75%) | 658,194 | 1,951,162 |
+| Valley, looks / detail | 7.5 / 8.5 | 7.5 / 8.5 | 7 / 7.5 | **8.5 / 8.5** |
+| Valley, tokens | 2,262,773 | **621,478** (-73%) | 658,194 | 1,951,162 |
 
 ![The same character made four ways](images/character_compare.jpg)
 
 ![The same valley made four ways](images/valley_compare.jpg)
 
-**Good for** single objects and characters: about half the tokens or less, and higher scores than without a skill. **Weaker for** wide scenery: there it is the cheapest, but its mountains look lumpy and two other ways looked better. The mountain rules were changed after this test and are not tested yet.
+**Good for** single objects and characters: about half the tokens or less, and equal or higher scores than without a skill. **Wide scenery:** the same scores as without a skill for about a quarter of the tokens, but blender-skills looked better there. The character comes from an earlier judging round. A few looks rules were changed after these tests and are not tested yet.
 
-**เหมาะกับ** สิ่งของและตัวละคร ใช้ token ราวครึ่งเดียวหรือน้อยกว่า และได้คะแนนสูงกว่าไม่ใช้สกิล **ยังอ่อนกับ** ฉากวิวกว้าง ซึ่งประหยัดที่สุด แต่ภูเขายังดูเป็นก้อน และสวยน้อยกว่าอีกสองวิธี กฎเรื่องภูเขาแก้หลังการทดสอบนี้และยังไม่ได้ทดสอบซ้ำ
+**เหมาะกับ** สิ่งของและตัวละคร ใช้ token ราวครึ่งเดียวหรือน้อยกว่า และได้คะแนนเท่ากันหรือสูงกว่าไม่ใช้สกิล **ฉากวิวกว้าง** ได้คะแนนเท่ากับไม่ใช้สกิลโดยใช้ token ราวหนึ่งในสี่ แต่ blender-skills ยังสวยกว่า คะแนนตัวละครมาจากการตัดสินรอบก่อน กฎความสวยบางข้อแก้หลังการทดสอบและยังไม่ได้ทดสอบซ้ำ
 
 One try each, so small differences can be luck. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
 
