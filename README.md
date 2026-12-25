@@ -5,14 +5,13 @@
 <h1 align="center">mesh-miser</h1>
 
 <p align="center">
-  <b>An agent skill that builds detailed 3D models as Blender or Sculta code, for far fewer tokens.</b><br>
+  <b>An agent skill that builds detailed 3D models as Blender code, for far fewer tokens.</b><br>
   You describe it. Your AI agent writes it. You get a GLB that opens in a game engine, on the web or in Blender.
 </p>
 
 <p align="center">
   <img alt="Agent Skill" src="https://img.shields.io/badge/agent-skill-7fd6b0?style=flat-square">
   <img alt="Blender 5" src="https://img.shields.io/badge/Blender-5-f5792a?style=flat-square&logo=blender&logoColor=white">
-  <img alt="Works with Sculta 0.5" src="https://img.shields.io/badge/Sculta-0.5-c98b4b?style=flat-square">
   <img alt="Output: GLB" src="https://img.shields.io/badge/output-GLB-5b7cfa?style=flat-square">
   <img alt="64% fewer tokens in the test" src="https://img.shields.io/badge/tokens-64%25_fewer_in_our_test-7fd6b0?style=flat-square">
 </p>
@@ -21,7 +20,6 @@
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
   <a href="#with-and-without">Results</a> ·
-  <a href="#sculta">Sculta</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#questions">Questions</a> ·
   <a href="README.th.md">ภาษาไทย</a>
@@ -44,7 +42,9 @@
   </tr>
 </table>
 
-Rooms work too, [see the Sculta kitchen](#sculta). No image-to-3D service, no downloaded models: every shape is code that you can read and change.
+Rooms work too. No image-to-3D service, no downloaded models: every shape is code that you can read and change.
+
+mesh-miser can be used with [Sculta](https://github.com/wrong-nebula/sculta) too.
 
 ## Why it is cheaper
 
@@ -93,50 +93,6 @@ All numbers, with the two-skill runs: [results.md](skills/mesh-miser/references/
 
 </details>
 
-## Sculta
-
-**No Blender? Use [Sculta](https://github.com/wrong-nebula/sculta).** It is a new open-source 3D engine made for AI agents: one small npm package, no desktop program. mesh-miser comes with its own Sculta path, and we would love to see more people try it.
-
-<p align="center">
-  <img src="images/sculta_kitchen.jpg" alt="A country kitchen made with Sculta: green cupboards, a glowing stove, a dresser with plates and an island with bread and fruit" width="100%">
-</p>
-
-<p align="center"><i>All Sculta code, written by the agent in 9 minutes. It passed every check on the first build. 189k tokens.</i></p>
-
-| Same room, same method | Blender | Sculta |
-|---|---:|---:|
-| Kitchen, tokens | 320,721 | **189,482** |
-| Kitchen, looks / detail | **8 / 8** | 7.3 / 7.6 |
-| Study room, tokens | 223,859 | **194,687** |
-| Study room, looks / detail | **8.5 / 8.7** | 7.5 / 7.5 |
-
-For the same study room, Sculta's normal way of working took 1,928,366 tokens. This method took 194,687, **90% fewer**. The normal run also looked at pictures and was scored by other judges, so this compares cost, not looks.
-
-**Pick Sculta for** rooms and hard objects, a tiny install, or a computer without Blender. **Pick Blender for** the best looks, and for landscapes and characters, where Sculta took about twice the tokens.
-
-**What the Sculta path adds**
-
-- a [short language page](skills/mesh-miser/references/sculta-language.md), so the agent need not read the full manual
-- a [builder](skills/mesh-miser/scripts/build_sculta.py) that lists every faulty statement in one run, with file and line
-- a [ready brief](skills/mesh-miser/references/brief-template.md) and the [full kitchen request](skills/mesh-miser/references/example-kitchen.md) to copy from
-
-```bash
-npm install sculta-3d@0.5.1 --ignore-scripts
-```
-
-> Use mesh-miser with Sculta to build a cosy old country kitchen as a GLB.
-
-Sculta also has [its own official skill](https://github.com/wrong-nebula/sculta/tree/main/skills/sculta), which covers the whole engine. mesh-miser covers one thing: a detailed model in very few turns.
-
-<details>
-<summary><b>About these numbers</b></summary>
-
-<br>
-
-One try per room and tool, made with an earlier version of the method, with Sculta 0.5.0. The kitchen's code was built again with 0.5.1 and gave identical geometry. In the kitchen, one naming slip on the Blender side caused a second build and most of the token gap. The Sculta path draws no picture sheet, and Sculta 0.5.0 cannot export bones. [All numbers](skills/mesh-miser/references/results.md).
-
-</details>
-
 ## Install
 
 **Claude Code, as a plugin**
@@ -164,7 +120,7 @@ For another agent, copy the same folder into that agent's skills folder.
 
 **You also need**
 
-- [Blender 5](https://www.blender.org/download/), or Node.js with [Sculta](#sculta)
+- [Blender 5](https://www.blender.org/download/)
 - Python 3 with NumPy: `pip install numpy`
 
 ## Use
@@ -219,9 +175,8 @@ skills/mesh-miser/
 │   ├── make_blender.py      builds, lists all faults, exports the GLB
 │   ├── sheet.py             draws the six views
 │   ├── check_glb.py         checks names and sizes in a finished GLB
-│   ├── count_tokens.py      counts tokens from Claude Code logs
-│   └── build_sculta.py      builds Sculta code and lists all faults
-└── references/              test results, Sculta guide, kitchen example
+│   └── count_tokens.py      counts tokens from Claude Code logs
+└── references/              test results, guides, kitchen example
 ```
 
 ## Questions
@@ -245,12 +200,6 @@ GLB cannot store Blender's procedural materials. The skill uses plain values and
 </details>
 
 <details>
-<summary><b>Can I use it without Blender?</b></summary>
-<br>
-Yes, with <a href="#sculta">Sculta</a> and Node.js. Say "use Sculta" in your request.
-</details>
-
-<details>
 <summary><b>How do I count my own tokens?</b></summary>
 <br>
 Run <code>python count_tokens.py mine=log.jsonl</code> from the skill's <code>scripts</code> folder, with a Claude Code log from <code>~/.claude/projects/</code>. It counts every turn, including the text that was read again.
@@ -258,6 +207,6 @@ Run <code>python count_tokens.py mine=log.jsonl</code> from the skill's <code>sc
 
 ## Credits
 
-[Blender](https://www.blender.org/) and [Sculta](https://github.com/wrong-nebula/sculta) by wrong-nebula do the building. [blender-skills](https://github.com/arjun988/blender-skills) by arjun988 was the comparison, and it is worth a look for scenery. All three are separate projects and are not included here.
+[Blender](https://www.blender.org/) does the building. [blender-skills](https://github.com/arjun988/blender-skills) by arjun988 was the comparison, and it is worth a look for scenery. Both are separate projects and are not included here.
 
 Found a bug or made something nice? [Open an issue](https://github.com/Patriciadesu/mesh-miser/issues).
