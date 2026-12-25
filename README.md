@@ -12,22 +12,24 @@ Same request, Claude Opus 5.6, Blender 5.3.1. Looks and detail are 0 to 10, the 
 
 โจทย์เดียวกัน คะแนนความสวยและรายละเอียดเต็ม 10 เป็นค่ากลางจากกรรมการ AI สามคนที่ไม่เห็นชื่อวิธี
 
-| | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | This skill's page + blender-skills / ใช้ร่วมกัน | [blender-skills](https://github.com/arjun988/blender-skills) |
+| | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | Both skills together / สองสกิลคู่กัน | [blender-skills](https://github.com/arjun988/blender-skills) |
 |---|---:|---:|---:|---:|
-| Scooter, looks / detail | 6.5 / 7 | 7.5 / 7.5 | **8.5 / 8.5** | 7.5 / 7.5 |
-| Scooter, tokens | 931,100 | **451,638** (-51%) | 599,836 | 1,610,555 |
-| Character, looks / detail | 7.5 / 8 | **8 / 8** | 7 / 7 | 7 / 7.5 |
-| Character, tokens | 1,106,584 | **464,217** (-58%) | 500,546 | 2,212,603 |
-| Valley, looks / detail | 7.5 / 8.5 | 7.5 / 8.5 | 7 / 7.5 | **8.5 / 8.5** |
-| Valley, tokens | 2,262,773 | **621,478** (-73%) | 658,194 | 1,951,162 |
+| Scooter, looks / detail | 7 / 7.5 | **7.5 / 8** | **7.5 / 8** | **7.5 / 8** |
+| Scooter, tokens | 931,100 | **451,638** (-51%) | 729,660 (-22%) | 1,610,555 (+73%) |
+| Character, looks / detail | 7.5 / 7.5 | **8 / 8** | 6.5 / 7 | 7.5 / 7.5 |
+| Character, tokens | 1,106,584 | **464,217** (-58%) | 829,319 (-25%) * | 2,212,603 (+100%) |
+| Valley, looks / detail | 7.5 / 8.5 | 8 / 8.5 | 7.5 / 7.5 | **8.5 / 8.5** |
+| Valley, tokens | 2,262,773 | **621,478** (-73%) | 649,507 (-71%) | 1,951,162 (-14%) |
+
+\* One build was stopped by accident and had to be repeated. Without that, about 559,000. / การสร้างหนึ่งครั้งถูกหยุดโดยบังเอิญและต้องทำซ้ำ ถ้าไม่นับส่วนนั้นจะอยู่ราว 559,000
 
 ![The same character made four ways](images/character_compare.jpg)
 
 ![The same valley made four ways](images/valley_compare.jpg)
 
-**Good for** single objects and characters: about half the tokens or less, and equal or higher scores than without a skill. **Wide scenery:** the same scores as without a skill for about a quarter of the tokens, but blender-skills looked better there. The character comes from an earlier judging round. A few looks rules were changed after these tests and are not tested yet.
+**Use this skill alone.** It used 51% to 73% fewer tokens than no skill, with equal or higher scores. Adding blender-skills on top cost more tokens and did not score higher in any of the three jobs. **Wide scenery:** blender-skills alone still looked best, for about three times the tokens. "This skill" was made with slightly older looks rules than the ones here; the present rules were only tested together with blender-skills.
 
-**เหมาะกับ** สิ่งของและตัวละคร ใช้ token ราวครึ่งเดียวหรือน้อยกว่า และได้คะแนนเท่ากันหรือสูงกว่าไม่ใช้สกิล **ฉากวิวกว้าง** ได้คะแนนเท่ากับไม่ใช้สกิลโดยใช้ token ราวหนึ่งในสี่ แต่ blender-skills ยังสวยกว่า คะแนนตัวละครมาจากการตัดสินรอบก่อน กฎความสวยบางข้อแก้หลังการทดสอบและยังไม่ได้ทดสอบซ้ำ
+**แนะนำให้ใช้สกิลนี้ตัวเดียว** ใช้ token น้อยกว่าไม่ใช้สกิล 51% ถึง 73% และได้คะแนนเท่ากันหรือสูงกว่า การเพิ่ม blender-skills เข้าไปใช้ token มากขึ้น แต่คะแนนไม่สูงขึ้นเลยทั้งสามงาน **ฉากวิวกว้าง** ใช้ blender-skills ตัวเดียวยังสวยที่สุด แต่ใช้ token ราวสามเท่า คอลัมน์ "สกิลนี้" ใช้กฎความสวยรุ่นก่อนหน้าเล็กน้อย กฎรุ่นปัจจุบันทดสอบเฉพาะตอนใช้คู่กับ blender-skills
 
 One try each, so small differences can be luck. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
 
