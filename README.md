@@ -4,7 +4,7 @@ An agent skill that makes a detailed 3D asset, character, room or outdoor scene 
 
 สกิลสำหรับให้ AI สร้างสิ่งของ ตัวละคร ห้อง หรือฉากวิวแบบ 3D เป็นไฟล์ GLB ด้วยโค้ด **Blender** โดยใช้จำนวนรอบน้อยมาก จึงใช้ token น้อยลง ใช้กับ **Sculta** ได้ด้วย
 
-![The same scooter without a skill, with this skill and with blender-skills](images/scooter_compare.jpg)
+![The same scooter made four ways](images/scooter_compare.jpg)
 
 ## Results / ผลทดลอง
 
@@ -12,22 +12,22 @@ Same request, Claude Opus 5.6, Blender 5.3.1. Looks and detail are 0 to 10, the 
 
 โจทย์เดียวกัน คะแนนความสวยและรายละเอียดเต็ม 10 เป็นค่ากลางจากกรรมการ AI สามคนที่ไม่เห็นชื่อวิธี
 
-| | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | [blender-skills](https://github.com/arjun988/blender-skills) |
-|---|---:|---:|---:|
-| Scooter, looks / detail | 7 / 7 | 7.5 / 7.5 | 7.5 / 8 |
-| Scooter, tokens | 931,100 | **495,021** (-47%) | 1,610,555 |
-| Character *, looks / detail | 7.5 / 7 | **7.5 / 8.5** | 6.5 / 6.5 |
-| Character *, tokens | 1,106,584 | **450,677** (-59%) | 2,212,603 |
-| Valley, looks / detail | 7 / 8 | 6.5 / 7 | **8 / 8** |
-| Valley, tokens | 2,262,773 | **594,766** (-74%) | 1,951,162 |
+| | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | This skill's page + blender-skills / ใช้ร่วมกัน | [blender-skills](https://github.com/arjun988/blender-skills) |
+|---|---:|---:|---:|---:|
+| Scooter, looks / detail | 7 / 7 | 8 / 8.5 | **8.5 / 8.5** | 7.5 / 7.5 |
+| Scooter, tokens | 931,100 | **472,930** (-49%) | 599,836 | 1,610,555 |
+| Character, looks / detail | 7.5 / 8 | **8 / 8** | 7 / 7 | 7 / 7.5 |
+| Character, tokens | 1,106,584 | **464,217** (-58%) | 500,546 | 2,212,603 |
+| Valley, looks / detail | 7.5 / 8.5 | 7 / 8 | 7 / 7.5 | **8.5 / 8.5** |
+| Valley, tokens | 2,262,773 | **570,851** (-75%) | 658,194 | 1,951,162 |
 
-\* Made with the manual that later became this skill. / ทำด้วยคู่มือก่อนแปลงเป็นสกิล
+![The same character made four ways](images/character_compare.jpg)
 
-![The same valley made three ways](images/valley_compare.jpg)
+![The same valley made four ways](images/valley_compare.jpg)
 
-**Good for** single objects and characters. **Weaker for** wide scenery: there it is the cheapest, but the other two looked better. The rules for mountains and grass were changed after this test and are not tested yet.
+**Good for** single objects and characters: about half the tokens or less, and higher scores than without a skill. **Weaker for** wide scenery: there it is the cheapest, but its mountains look lumpy and two other ways looked better. The mountain rules were changed after this test and are not tested yet.
 
-**เหมาะกับ** สิ่งของและตัวละคร **ยังอ่อนกับ** ฉากวิวกว้าง ซึ่งประหยัดที่สุดแต่สวยน้อยกว่าอีกสองวิธี กฎเรื่องภูเขาและหญ้าแก้หลังการทดสอบนี้และยังไม่ได้ทดสอบซ้ำ
+**เหมาะกับ** สิ่งของและตัวละคร ใช้ token ราวครึ่งเดียวหรือน้อยกว่า และได้คะแนนสูงกว่าไม่ใช้สกิล **ยังอ่อนกับ** ฉากวิวกว้าง ซึ่งประหยัดที่สุด แต่ภูเขายังดูเป็นก้อน และสวยน้อยกว่าอีกสองวิธี กฎเรื่องภูเขาแก้หลังการทดสอบนี้และยังไม่ได้ทดสอบซ้ำ
 
 One try each, so small differences can be luck. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
 
