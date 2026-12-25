@@ -1,0 +1,7 @@
+interface:
+  display_name: "mesh-miser"
+  short_description: "Detailed 3D models by code, for far fewer tokens"
+  brand_color: "#7FD6B0"
+  default_prompt: "Use $mesh-miser to make a classic mint scooter with a tan seat as a GLB for my game."
+policy:
+  allow_implicit_invocation: true

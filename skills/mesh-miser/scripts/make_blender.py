@@ -65,7 +65,8 @@ with tempfile.TemporaryDirectory(dir=D) as stage:
     c=run(sys.executable,'-I',str(H/'check_glb.py'),str(g),SPEC)
     if c.returncode: sys.exit(c.stderr[-500:])
     print('\n'.join(l for l in c.stdout.splitlines() if 'PASS off' not in l))
-    for q in ('build.py','final.blend','final.glb'): os.replace(T/q,D/q)
+    for q in ('build.py','final.blend','final.glb'):  # copy, not move: a moved file keeps the private rights of the temporary folder, and under ChatGPT's Windows sandbox the user could then not open it
+        shutil.copyfile(T/q,D/(q+'.new'));os.replace(D/(q+'.new'),D/q)
     if VIEWS:
         (T/'v.json').write_text(json.dumps(VIEWS));x=run(BL,'-b','-t','4','--factory-startup','--python-exit-code','1','--python',str(H/'sheet.py'),'--',str(D/'final.glb'),str(T/'v.json'),str(D/'sheet.jpg'),timeout=600)
         print('SHEET '+str(D/'sheet.jpg') if x.returncode==0 else 'SHEET FAILED '+(x.stderr or x.stdout)[-400:])

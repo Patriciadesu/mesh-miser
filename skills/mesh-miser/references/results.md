@@ -1,10 +1,41 @@
 # Test results
 
-December 2026. Maker: Claude Opus 5.6. Sculta 0.5.0, Blender 5.3.1 unless stated.
+December 2026. Maker: Claude Opus 5.6, except in the first section. Sculta 0.5.0, Blender 5.3.1 unless stated.
 
-## Latest round: both skills together (Blender 5.3.1)
+## ChatGPT, with and without this skill
 
-"Both skills" means that the maker really called this skill (present looks rules) and also read the matching pages of blender-skills v1.3.0. This skill decided the way of working, and won where the two disagreed. "This skill" was made earlier: scooter and valley with the rules before the present ones, the character with the rules before that. "Skill's page + blender-skills" is the older try, where an older version of this page was pasted into the request. Five entries, three new blind judges, all scored again. Compare scores only inside one round.
+Maker: GPT-6.3 Astra, effort high, in the Codex command line 0.180.0-alpha.5.1 on Windows. Blender 5.3.1, the same three requests as in the rounds below, one try each. The skill was version 1.0.1. Other skills, plugins, memories and connected tools were switched off. Three new blind AI judges, middle score. The older Claude models were scored again in the same round.
+
+| | ChatGPT, no skill | ChatGPT, this skill | Claude, no skill | Claude, this skill |
+|---|---:|---:|---:|---:|
+| Scooter: looks / detail | **8.5 / 8.5** | 7 / 8 | 7.5 / 7.5 | 8 / 8 |
+| Scooter: all tokens, turns | 2,856,153, 68 | **308,680**, 9 | 931,100, 9 | 451,638, 6 |
+| Character: looks / detail | 6 / 7.5 | **8 / 8.5** | 7 / 7 | 7.5 / 7 |
+| Character: all tokens, turns | 3,129,092, 67 | **230,338**, 7 | 1,106,584, 11 | 464,217, 6 |
+| Valley: looks / detail | **8.5 / 8.5** | 7 / 7 | 8 / 8.5 | 7.5 / 8.5 |
+| Valley: all tokens, turns | 3,812,753, 73 | **389,948**, 11 | 2,262,773, 22 | 621,478, 6 |
+| All three, tokens | 9,797,998 | **928,966** (-91%) | 4,300,457 | 1,537,333 (-64%) |
+
+| ChatGPT, all three jobs | No skill | This skill | Change |
+|---|---:|---:|---:|
+| Tokens read again from cache | 9,520,908 | 760,726 | -92% |
+| Other input tokens | 195,623 | 105,448 | -46% |
+| Tokens written | 81,467 | 62,792 | -23% |
+| Making time | 42:59 | 27:10 | -37% |
+| Pictures looked at | 68 | 11 | -84% |
+
+- **All three judges agreed inside each ChatGPT pair:** no skill was better for the scooter and the valley, this skill for the character.
+- **How much of that is luck is not known.** Each model was made once. The judges vary too: over all our rounds, the same no-skill files from Claude scored 6.5 to 7.5 (scooter), 7 to 8 (character) and 6.5 to 8 (valley) for looks. The half-point gaps between the two Claude columns are inside that range.
+- Faults with the skill. Scooter: lumpy body under the seat, ragged edge on the horn cover, cables and rack tubes that end in the air, hardly any front tyre tread. Character: cape edge at the shoulder, stiff sleeves. Valley: blocky cliff, square ivy, a waterfall that starts below a rock lip, balloon trees.
+- Faults without it. Scooter: faceted seat column, no fork seen from the right. Character: no visible neck, hair like a helmet, broken strap and collar. Valley: a waterfall like a thick slab, coarse tree crowns.
+- Names and sizes, checked separately with the limits of the test: no skill passed all three. With the skill the valley passed, the scooter's rear wheel was 25 mm out (limit 20) and the dress 85 mm out (limit 80). The skill's own check had passed both, because the limits that it recommended were looser.
+- Each run with the skill used 4 builds, so also the repair.
+- **Changed after this test, in 1.1.0:** tighter recommended size limits, files that stay readable for the user under ChatGPT's Windows sandbox, a hint to use Blender's own Python, and a token counter that reads ChatGPT logs. The build tool was run again inside that sandbox. The AI runs were not repeated.
+- Six jobs ran side by side, so times are approximate. ChatGPT and Claude totals come from different logs: compare inside one AI first.
+
+## Both skills together (Blender 5.3.1)
+
+"Both skills" means that the maker really called this skill (the present looks rules) and also read the matching pages of blender-skills v1.3.0. This skill decided the way of working, and won where the two disagreed. "This skill" was made earlier: scooter and valley with the rules before the present ones, the character with the rules before that. "Skill's page + blender-skills" is the older try, where an older version of this page was pasted into the request. Five entries, three new blind judges, all scored again. Compare scores only inside one round.
 
 | | No skill | This skill | Both skills | Skill's page + blender-skills | blender-skills |
 |---|---:|---:|---:|---:|---:|
@@ -20,7 +51,7 @@ December 2026. Maker: Claude Opus 5.6. Sculta 0.5.0, Blender 5.3.1 unless stated
 - The character's number holds an accident: one build was stopped from outside and repeated. Without it, about 559,000 tokens, still 20% more than this skill alone.
 - Faults the judges named. Scooter: a rack strut that ends in the air, a stepped gap at the shield foot. Character: collar cut through the cape in white shards, a lump on the crown, thick front locks, a flat skirt front; the dress also missed its asked height. Valley: plain cone mountains, blotchy cliff, thatch like boards.
 - The older try did better on the scooter and worse on the valley than the new one, so the mix varies a lot from try to try.
-- The present looks rules have not been tested alone. This round cannot tell whether they or the extra pages caused the lower scores.
+- Claude has not been tested with the present looks rules alone. This round cannot tell whether they or the extra pages caused the lower scores.
 - Making time of both skills: scooter 12:50, character 12:02, valley 16:26, without a long pause caused by a usage limit.
 
 ## The round before: scooter and valley, with changed looks rules

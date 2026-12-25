@@ -10,17 +10,17 @@ Every turn makes the AI read the whole conversation again, so the number of turn
 
 **These limits win over anything else in the request**, also where it says that you may test, look at pictures or read guides, and also where it asks for the most beautiful result: 4 turns, 3 builds (plus one repair, see below), no other files or guides read, no own preview or trial scripts, no pictures except `sheet.jpg`. This page is complete: do not open the files in `references/` or `scripts/`. Only the user can lift a limit, by asking for more rounds.
 
-- `TOOL` = `scripts/make_blender.py` in this skill's folder. `FOLDER` = the work folder. `BLENDER` = the Blender 5 program: the path in the request, else on PATH or in the usual install folder. Needs Python 3 with `numpy`.
+- `TOOL` = `scripts/make_blender.py` in this skill's folder. `FOLDER` = the work folder. `BLENDER` = the Blender 5 program: the path in the request, else on PATH or in the usual install folder. Needs Python 3 with `numpy`; if `python` is missing or has no `numpy`, use the one inside Blender's folder (`5.x/python/bin/python`), it has both.
 - Only when the user asks for **Sculta** instead of Blender: read [references/sculta.md](references/sculta.md) and follow that page.
 
 ## The turns
 
 **Turn 1, all calls together in one message:**
-1. Write `FOLDER/spec.json`: one row per item with the asked outer size `[xmin,ymin,zmin,xmax,ymax,zmax]`, `null` where none was asked, `tolerance` in metres (about 0.03 hard parts, 0.06 rounded parts, 0.1 hair, cloth, plants), the triangle limit, and 6 views of the finished thing: two of the whole, then four close views of what people look at first (for a person: face from the front, face three-quarter, hair from behind, waist and skirt). Camera and target in metres, Z up, field of view in degrees. If the request gives no sizes, choose real ones yourself.
+1. Write `FOLDER/spec.json`: one row per item with the asked outer size `[xmin,ymin,zmin,xmax,ymax,zmax]`, `null` where none was asked, `tolerance` in metres (a limit from the request, else about 0.02 for wheels and other hard parts, 0.05 rounded parts, 0.08 hair, cloth, plants), the triangle limit, and 6 views of the finished thing: two of the whole, then four close views of what people look at first (for a person: face from the front, face three-quarter, hair from behind, waist and skirt). Camera and target in metres, Z up, field of view in degrees. If the request gives no sizes, choose real ones yourself.
    `{"seat":{"box":[-0.6,-0.2,0.7,0,0.2,0.9],"tolerance":0.06},"cable":{"box":[null,null,null,null,null,null]},"_max_triangles":150000,"_views":[[[2,-2,1.4],[0,0,0.5],35], ...]}`
 2. Write `FOLDER/parts/00_common.py` (materials, helpers) and 4 to 7 part files `10_...`, `20_...` that use only `00_common`. They are joined in name order and share one namespace. Every object name starts with its item name (`seat`, `seat_seam_2`); a piece that hangs over an item's edge belongs to that item.
 3. Build: `python -I TOOL FOLDER --blender BLENDER`
-4. Read `FOLDER/sheet.jpg`, as the last call of the same message.
+4. Look at the picture `FOLDER/sheet.jpg` with your picture tool, as the last call of the same message.
 
 Settle sizes and overlaps briefly, then write the code straight into the files. Do not draft it beforehand.
 

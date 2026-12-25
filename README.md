@@ -11,6 +11,7 @@
 
 <p align="center">
   <img alt="Agent Skill" src="https://img.shields.io/badge/agent-skill-7fd6b0?style=flat-square">
+  <img alt="Works with Claude Code and ChatGPT" src="https://img.shields.io/badge/works_with-Claude_Code_%2B_ChatGPT-e8c07a?style=flat-square">
   <img alt="Blender 5" src="https://img.shields.io/badge/Blender-5-f5792a?style=flat-square&logo=blender&logoColor=white">
   <img alt="Output: GLB" src="https://img.shields.io/badge/output-GLB-5b7cfa?style=flat-square">
   <img alt="64% fewer tokens in the test" src="https://img.shields.io/badge/tokens-64%25_fewer_in_our_test-7fd6b0?style=flat-square">
@@ -20,6 +21,7 @@
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
   <a href="#with-and-without">Results</a> ·
+  <a href="#with-chatgpt">ChatGPT</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#questions">Questions</a> ·
   <a href="README.th.md">ภาษาไทย</a>
@@ -54,7 +56,7 @@ mesh-miser puts the work into a few full turns, and its build tool lists **every
 
 ## With and without
 
-The same three requests, made three ways. Lower tokens are better, higher scores are better.
+The same three requests, made three ways by Claude. For ChatGPT, see [below](#with-chatgpt). Lower tokens are better, higher scores are better.
 
 <p align="center">
   <img src="images/compare.jpg" alt="Scooter, character and valley, each made with no skill, with mesh-miser and with blender-skills, with tokens and scores" width="100%">
@@ -84,7 +86,7 @@ The same three requests, made three ways. Lower tokens are better, higher scores
 - Three AI judges scored the pictures without seeing which method made them. The table shows the middle score. No people scored them.
 - **Each job was made once per method**, so a small gap can be luck.
 - An earlier valley run, with older looks rules, scored half a point below no skill.
-- The looks rules changed a little after these mesh-miser runs. The present rules have only been tested together with blender-skills.
+- The looks rules changed a little after these mesh-miser runs. With Claude, the present rules have only been tested together with blender-skills.
 - The no-skill valley run was interrupted once and then continued.
 - Tokens are the total, including text the AI read again from cache. That is not the same as a price.
 - The pictures come from a web viewer that added the light and the character's ink outline. The GLB has the shapes, colours and textures.
@@ -93,6 +95,32 @@ All numbers, with the two-skill runs: [results.md](skills/mesh-miser/references/
 
 </details>
 
+## With ChatGPT
+
+The same three requests again, made by ChatGPT (GPT-6.3 Astra). **The skill used 91% fewer tokens and 37% less time, but only the character looked better. The scooter and the valley looked worse.**
+
+<p align="center">
+  <img src="images/chatgpt_compare.jpg" alt="Scooter, character and valley made by ChatGPT, without a skill and with mesh-miser, with tokens and scores" width="90%">
+</p>
+
+| | No skill | mesh-miser |
+|---|---:|---:|
+| Scooter: tokens | 2,856,153 | **308,680** (-89%) |
+| Scooter: looks / detail | **8.5 / 8.5** | 7 / 8 |
+| Character: tokens | 3,129,092 | **230,338** (-93%) |
+| Character: looks / detail | 6 / 7.5 | **8 / 8.5** |
+| Valley: tokens | 3,812,753 | **389,948** (-90%) |
+| Valley: looks / detail | **8.5 / 8.5** | 7 / 7 |
+| **All three: tokens** | 9,797,998 | **928,966** (-91%) |
+| **All three: time** | 43 min | **27 min** (-37%) |
+
+- **The price falls less than the tokens.** Most of the no-skill tokens are cached re-reading, which costs less. Without those, the skill used 39% fewer.
+- **Probable reason for the looks:** on its own, ChatGPT took about 70 turns per model and kept polishing. With the skill it took 7 to 11.
+- **One try each, scored by AI judges**, so which jobs gain or lose looks may change on another try. The token gap was large in all three.
+- **What to do:** use the skill to save tokens. For a hero object or a wide scene with ChatGPT, work without it or ask for more look rounds. More rounds have not been tested.
+
+Details and faults: [results.md](skills/mesh-miser/references/results.md#chatgpt-with-and-without-this-skill).
+
 ## Install
 
 **Claude Code, as a plugin**
@@ -100,6 +128,19 @@ All numbers, with the two-skill runs: [results.md](skills/mesh-miser/references/
 ```text
 /plugin marketplace add Patriciadesu/mesh-miser
 /plugin install mesh-miser@mesh-miser
+```
+
+**ChatGPT (Codex), as a plugin**
+
+```bash
+codex plugin marketplace add Patriciadesu/mesh-miser
+codex plugin add mesh-miser@mesh-miser
+```
+
+Or ask inside ChatGPT's Codex, then start a new chat:
+
+```text
+$skill-installer install https://github.com/Patriciadesu/mesh-miser/tree/main/skills/mesh-miser
 ```
 
 **Any agent that supports skills**
@@ -116,16 +157,16 @@ mkdir -p ~/.claude/skills
 cp -r mesh-miser/skills/mesh-miser ~/.claude/skills/
 ```
 
-For another agent, copy the same folder into that agent's skills folder.
+For ChatGPT, copy it to `~/.agents/skills/`, or to `.agents/skills/` inside one project. For another agent, use that agent's skills folder.
 
 **You also need**
 
 - [Blender 5](https://www.blender.org/download/)
-- Python 3 with NumPy: `pip install numpy`
+- Python 3 with NumPy: `pip install numpy`. If you have no Python, the agent can use the one inside Blender's folder.
 
 ## Use
 
-Ask in your own words:
+Ask in your own words. In ChatGPT's Codex you can also type `$` and choose mesh-miser.
 
 > Use mesh-miser to make a classic mint scooter with a tan seat and a small suitcase as a GLB for my game.
 
@@ -164,7 +205,7 @@ flowchart LR
 3. **One picture.** Six views on a single sheet, instead of a new screenshot for every question.
 4. **One round for looks.** The weakest places are improved using short rules for objects, rooms, scenery and characters.
 
-The target is four turns. In the test it took six, against 9 to 22 without the skill.
+The target is four turns. In the tests Claude took six, against 9 to 22 without the skill. ChatGPT took 7 to 11, against 67 to 73.
 
 ## What is in the repo
 
@@ -175,7 +216,8 @@ skills/mesh-miser/
 │   ├── make_blender.py      builds, lists all faults, exports the GLB
 │   ├── sheet.py             draws the six views
 │   ├── check_glb.py         checks names and sizes in a finished GLB
-│   └── count_tokens.py      counts tokens from Claude Code logs
+│   └── count_tokens.py      counts tokens from Claude Code or ChatGPT logs
+├── agents/openai.yaml       name and example shown in ChatGPT
 └── references/              test results, guides, kitchen example
 ```
 
@@ -184,7 +226,7 @@ skills/mesh-miser/
 <details>
 <summary><b>Does it work with agents other than Claude Code?</b></summary>
 <br>
-It is plain text and Python, so any agent that can read a skill, write files and run commands should manage. The tests were done with Claude only.
+It is plain text and Python, so any agent that can read a skill, write files and run commands should manage. It was tested with Claude Code and with ChatGPT's Codex command line.
 </details>
 
 <details>
@@ -202,7 +244,13 @@ GLB cannot store Blender's procedural materials. The skill uses plain values and
 <details>
 <summary><b>How do I count my own tokens?</b></summary>
 <br>
-Run <code>python count_tokens.py mine=log.jsonl</code> from the skill's <code>scripts</code> folder, with a Claude Code log from <code>~/.claude/projects/</code>. It counts every turn, including the text that was read again.
+Run <code>python count_tokens.py mine=log.jsonl</code> from the skill's <code>scripts</code> folder, with a Claude Code log from <code>~/.claude/projects/</code> or a ChatGPT log from <code>~/.codex/sessions/</code>. It counts every turn, including the text that was read again.
+</details>
+
+<details>
+<summary><b>ChatGPT on Windows made a file that I cannot open. Why?</b></summary>
+<br>
+Versions before 1.1.0 left <code>final.glb</code> with the private access rights of ChatGPT's safety sandbox. Update the skill and build again.
 </details>
 
 ## Credits
