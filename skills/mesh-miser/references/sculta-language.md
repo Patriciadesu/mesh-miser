@@ -20,4 +20,4 @@ _leg = box(.07,.07,.85) | bevel(vertical,.01)
 island_legs = oak([_leg | move(x,y,.425) for (x,y) in [(-.72,-.52),(.72,-.52),(-.72,.12),(.72,.12)]])
 ```
 
-Written for Sculta 0.5.0. Check the official guide in the package when you use another version.
+Written for Sculta 0.5.0; the kitchen test also builds with 0.5.1. Check the official guide in the package when you use another version.

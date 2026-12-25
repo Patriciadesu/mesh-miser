@@ -84,6 +84,8 @@ No pictures and at most a few builds. Same room text and same size checks for bo
 | Web speed, original / merged | 206 / 366 fps | 242 / 438 fps |
 | Draw calls, original / merged | 1,004 / 266 | 1,079 / 269 |
 
+The kitchen's Sculta code was built again later with 0.5.1: all checks passed and the geometry was identical; only the version stamp in the file differs.
+
 Sculta used 41% fewer tokens in total, but only 13% fewer without the cached re-reading. One naming slip on the Blender side caused its second build and most of the gap.
 
 Visible faults, Blender: burnt-out stove glow, plain fridge, bare wall, scattered hood stones, oversized egg. Sculta: lamp bowl too bright, brick patches that look stuck on, a rail through the dresser back, flat chopping boards, a gap between the fridge doors, rails that stop abruptly.

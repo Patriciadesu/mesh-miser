@@ -6,7 +6,7 @@
     {
       "name": "mesh-miser",
       "source": "./",
-      "description": "Detailed 3D models as GLB files, written as Blender Python in very few AI turns, so that they cost far fewer tokens."
+      "description": "Detailed 3D models as GLB files, written as Blender Python or Sculta code in very few AI turns, so that they cost far fewer tokens."
     }
   ]
 }

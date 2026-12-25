@@ -5,7 +5,7 @@
 <h1 align="center">mesh-miser</h1>
 
 <p align="center">
-  <b>สกิลที่ให้ AI สร้างโมเดล 3D รายละเอียดสูงด้วยโค้ด Blender โดยใช้ token ราวหนึ่งในสาม</b><br>
+  <b>สกิลที่ให้ AI สร้างโมเดล 3D รายละเอียดสูงด้วยโค้ด Blender หรือ Sculta โดยใช้ token น้อยลงมาก</b><br>
   คุณบอกว่าอยากได้อะไร AI เขียนโค้ดให้ แล้วคุณได้ไฟล์ GLB ไปใช้ในเกม บนเว็บ หรือใน Blender
 </p>
 
@@ -13,6 +13,7 @@
   <a href="#ติดตั้ง">ติดตั้ง</a> ·
   <a href="#วิธีใช้">วิธีใช้</a> ·
   <a href="#ใช้กับไม่ใช้-ต่างกันแค่ไหน">ผลทดสอบ</a> ·
+  <a href="#sculta">Sculta</a> ·
   <a href="#ทำงานอย่างไร">ทำงานอย่างไร</a> ·
   <a href="#คำถามที่พบบ่อย">คำถาม</a> ·
   <a href="README.md">English</a>
@@ -35,7 +36,7 @@
   </tr>
 </table>
 
-ทำห้องได้ด้วย ไม่ใช้บริการแปลงรูปเป็น 3D และไม่โหลดโมเดลสำเร็จรูป ทุกชิ้นเป็นโค้ดที่เปิดอ่านและแก้ต่อได้
+ทำห้องได้ด้วย [ดูห้องครัวจาก Sculta](#sculta) ไม่ใช้บริการแปลงรูปเป็น 3D และไม่โหลดโมเดลสำเร็จรูป ทุกชิ้นเป็นโค้ดที่เปิดอ่านและแก้ต่อได้
 
 ## ทำไมถึงประหยัดกว่า
 
@@ -84,6 +85,50 @@ mesh-miser รวมงานไว้ในรอบใหญ่ไม่กี
 
 </details>
 
+## Sculta
+
+**ไม่มี Blender ก็ใช้ [Sculta](https://github.com/wrong-nebula/sculta) ได้** Sculta เป็นเครื่องมือสร้าง 3D แบบโอเพนซอร์สตัวใหม่ที่ทำมาเพื่อ AI โดยเฉพาะ เป็นแพ็กเกจ npm เล็ก ๆ ตัวเดียว ไม่ต้องลงโปรแกรมใหญ่ mesh-miser มีวิธีทำงานสำหรับ Sculta มาให้ครบ และเราอยากชวนให้คนลองใช้กันมากขึ้น
+
+<p align="center">
+  <img src="images/sculta_kitchen.jpg" alt="ครัวบ้านชนบทที่สร้างด้วย Sculta มีตู้สีเขียว เตาไฟ ตู้โชว์จาน และโต๊ะกลางที่มีขนมปังกับผลไม้" width="100%">
+</p>
+
+<p align="center"><i>ทั้งห้องเป็นโค้ด Sculta ที่ AI เขียนใน 9 นาที ผ่านทุกจุดตรวจตั้งแต่สร้างครั้งแรก ใช้ 189k token</i></p>
+
+| ห้องเดียวกัน วิธีเดียวกัน | Blender | Sculta |
+|---|---:|---:|
+| ห้องครัว, token | 320,721 | **189,482** |
+| ห้องครัว, ความสวย / รายละเอียด | **8 / 8** | 7.3 / 7.6 |
+| ห้องทำงาน, token | 223,859 | **194,687** |
+| ห้องทำงาน, ความสวย / รายละเอียด | **8.5 / 8.7** | 7.5 / 7.5 |
+
+ห้องทำงานเดียวกันนี้ ถ้าใช้ Sculta ตามวิธีปกติจะใช้ 1,928,366 token ส่วนวิธีนี้ใช้ 194,687 **น้อยลง 90%** แต่รอบปกติได้ดูรูปแล้วแก้ และใช้กรรมการคนละชุด จึงเทียบได้เฉพาะจำนวน token ไม่ใช่ความสวย
+
+**เลือก Sculta** เมื่อทำห้องหรือสิ่งของแข็ง อยากติดตั้งน้อย หรือเครื่องไม่มี Blender **เลือก Blender** เมื่ออยากได้ความสวยที่สุด หรือทำฉากวิวกับตัวละคร เพราะสองอย่างนี้ Sculta ใช้ token ราวสองเท่า
+
+**สิ่งที่เตรียมไว้ให้ Sculta**
+
+- [คู่มือภาษาแบบสั้น](skills/mesh-miser/references/sculta-language.md) AI จึงไม่ต้องอ่านคู่มือเต็ม
+- [ตัวสร้าง](skills/mesh-miser/scripts/build_sculta.py) ที่แจ้งทุกคำสั่งที่ผิดในครั้งเดียว พร้อมชื่อไฟล์และบรรทัด
+- [แบบโจทย์สำเร็จรูป](skills/mesh-miser/references/brief-template.md) และ[โจทย์ห้องครัวฉบับเต็ม](skills/mesh-miser/references/example-kitchen.md)
+
+```bash
+npm install sculta-3d@0.5.1 --ignore-scripts
+```
+
+> ใช้ mesh-miser กับ Sculta สร้างครัวบ้านชนบทอบอุ่น ๆ เป็นไฟล์ GLB
+
+Sculta มี[สกิลทางการของตัวเอง](https://github.com/wrong-nebula/sculta/tree/main/skills/sculta)ที่ครอบคลุมทั้งเครื่องมือ ส่วน mesh-miser เน้นเรื่องเดียว คือทำโมเดลละเอียดในไม่กี่รอบ
+
+<details>
+<summary><b>เกี่ยวกับตัวเลขชุดนี้</b></summary>
+
+<br>
+
+ทำห้องละครั้งต่อเครื่องมือ ด้วยวิธีรุ่นก่อนหน้าและ Sculta 0.5.0 โค้ดห้องครัวนำมาสร้างซ้ำด้วย 0.5.1 แล้วได้รูปทรงเหมือนเดิมทุกจุด ในงานห้องครัว ฝั่ง Blender ตั้งชื่อชิ้นผิดหนึ่งจุดจึงต้องสร้างรอบสอง ซึ่งเป็นสาเหตุหลักที่ token ต่างกัน วิธีของ Sculta ไม่มีแผ่นภาพหกมุม และ Sculta 0.5.0 ส่งออกกระดูกไม่ได้ [ตัวเลขทั้งหมด](skills/mesh-miser/references/results.md)
+
+</details>
+
 ## ติดตั้ง
 
 **Claude Code แบบปลั๊กอิน**
@@ -111,7 +156,7 @@ cp -r mesh-miser/skills/mesh-miser ~/.claude/skills/
 
 **ต้องมีเพิ่ม**
 
-- [Blender 5](https://www.blender.org/download/)
+- [Blender 5](https://www.blender.org/download/) หรือ Node.js กับ [Sculta](#sculta)
 - Python 3 กับ NumPy: `pip install numpy`
 
 ## วิธีใช้
@@ -180,7 +225,7 @@ GLB เก็บวัสดุแบบคำนวณลายของ Blende
 <details>
 <summary><b>ไม่มี Blender ใช้ได้ไหม</b></summary>
 <br>
-ได้ ใช้ <a href="https://www.npmjs.com/package/sculta-3d">Sculta</a> กับ Node.js แทน โดยบอกในคำสั่งว่า "ใช้ Sculta"
+ได้ ใช้ <a href="#sculta">Sculta</a> กับ Node.js แทน โดยบอกในคำสั่งว่า "ใช้ Sculta"
 </details>
 
 <details>
@@ -191,6 +236,6 @@ GLB เก็บวัสดุแบบคำนวณลายของ Blende
 
 ## เครดิต
 
-[Blender](https://www.blender.org/) และ [Sculta](https://www.npmjs.com/package/sculta-3d) เป็นตัวสร้างโมเดล ส่วน [blender-skills](https://github.com/arjun988/blender-skills) ของ arjun988 เป็นตัวเทียบ และน่าลองถ้าทำฉากวิว ทั้งสามเป็นโปรเจกต์แยกและไม่ได้รวมอยู่ในนี้
+[Blender](https://www.blender.org/) และ [Sculta](https://github.com/wrong-nebula/sculta) ของ wrong-nebula เป็นตัวสร้างโมเดล ส่วน [blender-skills](https://github.com/arjun988/blender-skills) ของ arjun988 เป็นตัวเทียบ และน่าลองถ้าทำฉากวิว ทั้งสามเป็นโปรเจกต์แยกและไม่ได้รวมอยู่ในนี้
 
 เจอปัญหาหรือทำอะไรสวย ๆ ได้ [เปิด issue](https://github.com/Patriciadesu/mesh-miser/issues) มาบอกกัน

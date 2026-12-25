@@ -1,9 +1,9 @@
 {
   "name": "mesh-miser",
-  "description": "Detailed 3D models as GLB files, written as Blender Python in very few AI turns, so that they cost far fewer tokens.",
-  "version": "1.0.0",
+  "description": "Detailed 3D models as GLB files, written as Blender Python or Sculta code in very few AI turns, so that they cost far fewer tokens.",
+  "version": "1.0.1",
   "author": { "name": "Patriciadesu", "url": "https://github.com/Patriciadesu" },
   "homepage": "https://github.com/Patriciadesu/mesh-miser",
   "repository": "https://github.com/Patriciadesu/mesh-miser",
-  "keywords": ["blender", "3d", "glb", "gltf", "game-assets", "token-usage"]
+  "keywords": ["blender", "sculta", "3d", "glb", "gltf", "game-assets", "token-usage"]
 }

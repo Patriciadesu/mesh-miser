@@ -18,7 +18,7 @@ Every object name must start with one of these item names (for example `stove`, 
 Finished look: believable construction, bevels and thickness, trims, mouldings, grooves, folds, leaves, fitting colours and materials. Make it as beautiful as you can.
 
 # Rules
-Your folder is `<ROOM>`. Everything you need is in this message: read no other file or guide. No sub-agents, web, installs, pictures or trial scripts. Write only in your folder. Use only Sculta 0.5.0.
+Your folder is `<ROOM>`. Everything you need is in this message: read no other file or guide. No sub-agents, web, installs, pictures or trial scripts. Write only in your folder. Use only Sculta.
 Every turn re-reads the whole conversation, so work in 3 turns, 5 at most:
 1. FIRST turn, all together: write `<ROOM>/parts/00_common.sculta` (materials, helpers) and these parts, which use only 00_common: `10_shell` (<items>), `20_<name>` (<items>), `30_<name>` (<items>). Then in the same turn, as the last call, build: `<full build command>`. Settle sizes and overlaps briefly, then write the code straight into the files; do not draft it beforehand.
 2. Only if it lists faults: it shows ALL of them at once with file and line. Fix every one with side by side edits and build again in the same turn.
