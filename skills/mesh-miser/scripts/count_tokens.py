@@ -13,7 +13,7 @@ for n,i in A:
         for x in c if isinstance(c,list) else []:
             if x.get('type')=='tool_use' and t:
                 use[x['id']]=t;tools.append(x['name']);s=json.dumps(x['input'])
-                runs+=bool(re.search(r'build_(sculta|blender)\.py',s)) and x['name'] in ('Bash','PowerShell')
+                runs+=bool(re.search(r'(build_sculta|(make|build)_blender)\.py',s)) and x['name'] in ('Bash','PowerShell')
                 pics+=x['name']=='Read' and s.rstrip('"}').endswith(('.png','.jpg'))
             if x.get('type')=='tool_result' and t and x['tool_use_id'] in use: iv.append((use[x['tool_use_id']],t))
         if d.get('type')=='assistant' and g.get('usage'):

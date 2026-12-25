@@ -1,6 +1,6 @@
 ---
-name: one-shot-3d-room
-description: Make a detailed 3D asset, vehicle, stylised character, room or outdoor scene as a GLB file, written as Blender Python (or Sculta) code, in 4 or 5 AI turns, so that it uses far fewer tokens. Use when asked to build a prop, model, character, room or scenery by code, or to cut the token cost of AI 3D modelling.
+name: mesh-miser
+description: Make a detailed 3D asset, vehicle, stylised character, room or outdoor scene as a GLB file, written as Blender Python (or Sculta) code, in very few AI turns, so that it uses far fewer tokens. Use when asked to build a prop, model, character, room or scenery by code, or to cut the token cost of AI 3D modelling.
 example-prompt: Make a classic mint scooter with a tan seat and a small suitcase as a GLB for my game. Use as few tokens as you can.
 ---
 

@@ -1,71 +1,217 @@
-# one-shot-3d-room
+<p align="center">
+  <img src="images/hero.jpg" alt="mesh-miser: an anime character, a mountain valley and a mint scooter, all made as Blender code by an AI agent" width="100%">
+</p>
 
-An agent skill that makes a detailed 3D asset, character, room or outdoor scene as a GLB file, by writing **Blender** Python code in very few AI turns. **Sculta** works too.
+<h1 align="center">mesh-miser</h1>
 
-สกิลสำหรับให้ AI สร้างสิ่งของ ตัวละคร ห้อง หรือฉากวิวแบบ 3D เป็นไฟล์ GLB ด้วยโค้ด **Blender** โดยใช้จำนวนรอบน้อยมาก จึงใช้ token น้อยลง ใช้กับ **Sculta** ได้ด้วย
+<p align="center">
+  <b>An agent skill that builds detailed 3D models as Blender code, for about a third of the tokens.</b><br>
+  You describe it. Your AI agent writes it. You get a GLB that opens in a game engine, on the web or in Blender.
+</p>
 
-![The same scooter made four ways](images/scooter_compare.jpg)
+<p align="center">
+  <img alt="Agent Skill" src="https://img.shields.io/badge/agent-skill-7fd6b0?style=flat-square">
+  <img alt="Blender 5" src="https://img.shields.io/badge/Blender-5-f5792a?style=flat-square&logo=blender&logoColor=white">
+  <img alt="Output: GLB" src="https://img.shields.io/badge/output-GLB-5b7cfa?style=flat-square">
+  <img alt="64% fewer tokens in the test" src="https://img.shields.io/badge/tokens-64%25_fewer_in_our_test-7fd6b0?style=flat-square">
+</p>
 
-## Results / ผลทดลอง
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#with-and-without">Results</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#questions">Questions</a> ·
+  <a href="README.th.md">ภาษาไทย</a>
+</p>
 
-Same request, Claude Opus 5.6, Blender 5.3.1. Looks and detail are 0 to 10, the middle score of three AI judges who did not see the names.
+---
 
-โจทย์เดียวกัน คะแนนความสวยและรายละเอียดเต็ม 10 เป็นค่ากลางจากกรรมการ AI สามคนที่ไม่เห็นชื่อวิธี
+## What it makes
 
-| | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | Both skills together / สองสกิลคู่กัน | [blender-skills](https://github.com/arjun988/blender-skills) |
-|---|---:|---:|---:|---:|
-| Scooter, looks / detail | 7 / 7.5 | **7.5 / 8** | **7.5 / 8** | **7.5 / 8** |
-| Scooter, tokens | 931,100 | **451,638** (-51%) | 729,660 (-22%) | 1,610,555 (+73%) |
-| Character, looks / detail | 7.5 / 7.5 | **8 / 8** | 6.5 / 7 | 7.5 / 7.5 |
-| Character, tokens | 1,106,584 | **464,217** (-58%) | 829,319 (-25%) * | 2,212,603 (+100%) |
-| Valley, looks / detail | 7.5 / 8.5 | 8 / 8.5 | 7.5 / 7.5 | **8.5 / 8.5** |
-| Valley, tokens | 2,262,773 | **621,478** (-73%) | 649,507 (-71%) | 1,951,162 (-14%) |
+<table>
+  <tr>
+    <td width="33%"><img src="images/scooter.jpg" alt="A mint scooter with a tan seat and a leather suitcase"></td>
+    <td width="33%"><img src="images/character.jpg" alt="An anime character with long teal hair and a green cape"></td>
+    <td width="33%"><img src="images/valley.jpg" alt="A valley with a windmill, a waterfall, a cottage and a lake"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Objects and vehicles</b><br>452k tokens · 10 min</td>
+    <td align="center"><b>Stylised characters</b><br>464k tokens · 10 min</td>
+    <td align="center"><b>Outdoor scenes</b><br>621k tokens · 17 min</td>
+  </tr>
+</table>
 
-\* One build was stopped by accident and had to be repeated. Without that, about 559,000. / การสร้างหนึ่งครั้งถูกหยุดโดยบังเอิญและต้องทำซ้ำ ถ้าไม่นับส่วนนั้นจะอยู่ราว 559,000
+Rooms work too. No image-to-3D service, no downloaded models: every shape is code that you can read and change.
 
-![The same character made four ways](images/character_compare.jpg)
+## Why it is cheaper
 
-![The same valley made four ways](images/valley_compare.jpg)
+Each time an AI agent takes a turn, it reads the whole conversation again. Build, look, nudge, build, look, nudge: twenty small turns cost far more than a few big ones, even when the code is the same length.
 
-**Use this skill alone.** It used 51% to 73% fewer tokens than no skill, with equal or higher scores. Adding blender-skills on top cost more tokens and did not score higher in any of the three jobs. **Wide scenery:** blender-skills alone still looked best, for about three times the tokens. "This skill" was made with slightly older looks rules than the ones here; the present rules were only tested together with blender-skills.
+mesh-miser puts the work into a few full turns, and its build tool lists **every** fault at once instead of stopping at the first.
 
-**แนะนำให้ใช้สกิลนี้ตัวเดียว** ใช้ token น้อยกว่าไม่ใช้สกิล 51% ถึง 73% และได้คะแนนเท่ากันหรือสูงกว่า การเพิ่ม blender-skills เข้าไปใช้ token มากขึ้น แต่คะแนนไม่สูงขึ้นเลยทั้งสามงาน **ฉากวิวกว้าง** ใช้ blender-skills ตัวเดียวยังสวยที่สุด แต่ใช้ token ราวสามเท่า คอลัมน์ "สกิลนี้" ใช้กฎความสวยรุ่นก่อนหน้าเล็กน้อย กฎรุ่นปัจจุบันทดสอบเฉพาะตอนใช้คู่กับ blender-skills
+## With and without
 
-One try each, so small differences can be luck. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
+The same three requests, made three ways. Lower tokens are better, higher scores are better.
 
-ทดลองงานละครั้งเดียว ส่วนต่างเล็ก ๆ จึงอาจเป็นเรื่องบังเอิญ
+<p align="center">
+  <img src="images/compare.jpg" alt="Scooter, character and valley, each made with no skill, with mesh-miser and with blender-skills, with tokens and scores" width="100%">
+</p>
 
-## Install / ติดตั้ง
+| Tokens | No skill | mesh-miser | [blender-skills](https://github.com/arjun988/blender-skills) |
+|---|---:|---:|---:|
+| Scooter | 931,100 | **451,638** (-51%) | 1,610,555 (+73%) |
+| Character | 1,106,584 | **464,217** (-58%) | 2,212,603 (+100%) |
+| Valley | 2,262,773 | **621,478** (-73%) | 1,951,162 (-14%) |
+| **All three** | 4,300,457 | **1,537,333** (-64%) | 5,774,320 (+34%) |
 
-Copy the folder `skills/one-shot-3d-room` into the skills folder of your agent. For Claude Code:
+| Looks / detail, out of 10 | No skill | mesh-miser | blender-skills |
+|---|---:|---:|---:|
+| Scooter | 7 / 7.5 | **7.5 / 8** | **7.5 / 8** |
+| Character | 7.5 / 7.5 | **8 / 8** | 7.5 / 7.5 |
+| Valley | 7.5 / 8.5 | 8 / 8.5 | **8.5 / 8.5** |
 
-คัดลอกโฟลเดอร์ `skills/one-shot-3d-room` ไปไว้ในโฟลเดอร์สกิลของ AI ที่ใช้ เช่น Claude Code:
+**Where it does not win:** for wide scenery, blender-skills looked best, at about three times the tokens. Using both skills together cost more and mostly did not score higher.
 
-```bash
-git clone https://github.com/Patriciadesu/one-shot-3d-room
-mkdir -p ~/.claude/skills
-cp -r one-shot-3d-room/skills/one-shot-3d-room ~/.claude/skills/
+<details>
+<summary><b>How this was tested, and what it does not prove</b></summary>
+
+<br>
+
+- Claude Opus 5.6 made every model, in Blender 5.3.1, from the same requests.
+- Three AI judges scored the pictures without seeing which method made them. The table shows the middle score. No people scored them.
+- **Each job was made once per method**, so a small gap can be luck.
+- An earlier valley run, with older looks rules, scored half a point below no skill.
+- The looks rules changed a little after these mesh-miser runs. The present rules have only been tested together with blender-skills.
+- The no-skill valley run was interrupted once and then continued.
+- Tokens are the total, including text the AI read again from cache. That is not the same as a price.
+- The pictures come from a web viewer that added the light and the character's ink outline. The GLB has the shapes, colours and textures.
+
+All numbers, with the two-skill runs: [results.md](skills/mesh-miser/references/results.md). Side by side pictures with all four methods: [scooter](images/scooter_compare.jpg), [character](images/character_compare.jpg), [valley](images/valley_compare.jpg).
+
+</details>
+
+## Install
+
+**Claude Code, as a plugin**
+
+```text
+/plugin marketplace add Patriciadesu/mesh-miser
+/plugin install mesh-miser@mesh-miser
 ```
 
-You also need Python 3 with `numpy`, and either [Blender](https://www.blender.org/download/) or Node.js with [`sculta-3d`](https://www.npmjs.com/package/sculta-3d).
+**Any agent that supports skills**
 
-ต้องมี Python 3 กับ `numpy` และเลือกอย่างใดอย่างหนึ่งระหว่าง Blender หรือ Node.js กับ `sculta-3d`
+```bash
+npx skills add Patriciadesu/mesh-miser
+```
 
-## Use / วิธีใช้
+**By hand**
 
-> Use one-shot-3d-room to build a cosy old country kitchen as a GLB for my web game.
+```bash
+git clone https://github.com/Patriciadesu/mesh-miser
+mkdir -p ~/.claude/skills
+cp -r mesh-miser/skills/mesh-miser ~/.claude/skills/
+```
 
-> ใช้ one-shot-3d-room สร้างห้องครัวบ้านชนบทอบอุ่น ๆ เป็นไฟล์ GLB สำหรับเกมบนเว็บ
+For another agent, copy the same folder into that agent's skills folder.
 
-## What is inside / มีอะไรบ้าง
+**You also need**
 
-| File | Use / ใช้ทำอะไร |
+- [Blender 5](https://www.blender.org/download/)
+- Python 3 with NumPy: `pip install numpy`
+
+## Use
+
+Ask in your own words:
+
+> Use mesh-miser to make a classic mint scooter with a tan seat and a small suitcase as a GLB for my game.
+
+> Use mesh-miser to build a cosy old country kitchen with a stone oven, 6 by 5 metres.
+
+> Use mesh-miser to make a wooden treasure chest under 20,000 triangles. The lid must be a separate part.
+
+Sizes, a triangle limit and the parts you want to move later all help. If you give no sizes, the agent chooses realistic ones.
+
+If Blender is not found, add its path to your request. Want more polish? Ask for more rounds. The skill keeps to its small number of turns until you say otherwise.
+
+### What you get
+
+| File | What it is |
 |---|---|
-| [`SKILL.md`](skills/one-shot-3d-room/SKILL.md) | The method / ขั้นตอนทั้งหมด |
-| `scripts/make_blender.py`, `scripts/sheet.py` | Build, list every fault at once, draw the picture sheet / สร้าง แจ้งจุดผิดทั้งหมดในครั้งเดียว และทำแผ่นภาพ |
-| `references/results.md` | Test results / ผลทดสอบ |
-| `references/sculta.md`, `sculta-language.md`, `brief-template.md`, `example-kitchen.*`, `scripts/build_sculta.py` | Only for Sculta / ใช้เฉพาะกับ Sculta |
-| `scripts/check_glb.py` | Check names and sizes / ตรวจชื่อและขนาด |
-| `scripts/count_tokens.py` | Count tokens from Claude Code logs / นับ token |
+| `final.glb` | The model, ready for a game engine or the web |
+| `final.blend` | The same model to edit in Blender |
+| `parts/*.py` | The code, split into parts |
+| `sheet.jpg` | One picture with six views |
 
-Sculta and Blender are separate projects by their own authors and are not included here.
+You also get a check of part names, sizes and the triangle count, which ends in `RESULT ALL PASS` or names what is still wrong.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Your request"] --> B["Turn 1<br>sizes + all the code"]
+    B --> C["Build<br>every fault listed at once<br>six views in one picture"]
+    C --> D["Turn 2<br>fix everything together"]
+    D --> E["Turn 3<br>improve the weakest places"]
+    E --> F["final.glb"]
+```
+
+1. **Big first version.** The agent writes the wanted sizes and all the parts in one turn.
+2. **One list of faults.** Every part is built, even when another one fails, so one fix round covers all of them.
+3. **One picture.** Six views on a single sheet, instead of a new screenshot for every question.
+4. **One round for looks.** The weakest places are improved using short rules for objects, rooms, scenery and characters.
+
+The target is four turns. In the test it took six, against 9 to 22 without the skill.
+
+## What is in the repo
+
+```text
+skills/mesh-miser/
+├── SKILL.md                 the method and the looks rules
+├── scripts/
+│   ├── make_blender.py      builds, lists all faults, exports the GLB
+│   ├── sheet.py             draws the six views
+│   ├── check_glb.py         checks names and sizes in a finished GLB
+│   ├── count_tokens.py      counts tokens from Claude Code logs
+│   └── build_sculta.py      the same idea for Sculta
+└── references/              test results, Sculta guide, kitchen example
+```
+
+## Questions
+
+<details>
+<summary><b>Does it work with agents other than Claude Code?</b></summary>
+<br>
+It is plain text and Python, so any agent that can read a skill, write files and run commands should manage. The tests were done with Claude only.
+</details>
+
+<details>
+<summary><b>Can I animate the character?</b></summary>
+<br>
+Not straight away. You get a still model without bones. Rigging is a separate step in Blender.
+</details>
+
+<details>
+<summary><b>Why does my Blender material look different in the GLB?</b></summary>
+<br>
+GLB cannot store Blender's procedural materials. The skill uses plain values and small images instead, and those do survive.
+</details>
+
+<details>
+<summary><b>Can I use it without Blender?</b></summary>
+<br>
+Yes, with <a href="https://www.npmjs.com/package/sculta-3d">Sculta</a> and Node.js. Say "use Sculta" in your request.
+</details>
+
+<details>
+<summary><b>How do I count my own tokens?</b></summary>
+<br>
+Run <code>python count_tokens.py mine=log.jsonl</code> from the skill's <code>scripts</code> folder, with a Claude Code log from <code>~/.claude/projects/</code>. It counts every turn, including the text that was read again.
+</details>
+
+## Credits
+
+[Blender](https://www.blender.org/) and [Sculta](https://www.npmjs.com/package/sculta-3d) do the building. [blender-skills](https://github.com/arjun988/blender-skills) by arjun988 was the comparison, and it is worth a look for scenery. All three are separate projects and are not included here.
+
+Found a bug or made something nice? [Open an issue](https://github.com/Patriciadesu/mesh-miser/issues).

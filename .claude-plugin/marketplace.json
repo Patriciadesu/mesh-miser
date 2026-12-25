@@ -1,0 +1,12 @@
+{
+  "name": "mesh-miser",
+  "description": "Detailed 3D models by code for fewer tokens.",
+  "owner": { "name": "Patriciadesu", "url": "https://github.com/Patriciadesu" },
+  "plugins": [
+    {
+      "name": "mesh-miser",
+      "source": "./",
+      "description": "Detailed 3D models as GLB files, written as Blender Python in very few AI turns, so that they cost far fewer tokens."
+    }
+  ]
+}
