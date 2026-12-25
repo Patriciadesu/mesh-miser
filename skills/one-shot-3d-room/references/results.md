@@ -1,8 +1,33 @@
 # Test results
 
-December 2026. Same room text and same size checks for both tools. Maker: Claude Opus 5.6. Sculta 0.5.0, Blender 5.3.1 unless stated.
+December 2026. Maker: Claude Opus 5.6. Sculta 0.5.0, Blender 5.3.1 unless stated.
 
-## Kitchen, both tools with this method
+## Scooter, character and valley against no skill and against another skill (Blender 5.3.1)
+
+The same request three times: without any skill, with this skill, and with the public collection [blender-skills](https://github.com/arjun988/blender-skills) v1.3.0 (read from a folder). The makers could look at pictures.
+
+| | No skill | This skill | blender-skills |
+|---|---:|---:|---:|
+| Scooter: looks / detail | 7 / 7 | 7.5 / 7.5 | 7.5 / 8 |
+| Scooter: all tokens, turns | 931,100, 9 | **495,021**, 6 | 1,610,555, 16 |
+| Character *: looks / detail | 7.5 / 7 | 7.5 / 8.5 | 6.5 / 6.5 |
+| Character *: all tokens, turns | 1,106,584, 11 | **450,677**, 5 | 2,212,603, 21 |
+| Valley: looks / detail | 7 / 8 | 6.5 / 7 | 8 / 8 |
+| Valley: all tokens, turns | 2,262,773, 22 | **594,766**, 6 | 1,951,162, 21 |
+
+\* Made with the one-page manual that became this skill, not with the skill itself, and scored in a separate round.
+
+- The skill used 47% to 74% fewer tokens than no skill, and 69% to 80% fewer than blender-skills.
+- On the scooter and the character it looked as good as no skill or better. **On the valley it lost to both**: soft, blurry mountains and dark grass tufts on light ground. The rules for mountains, grass and tyres were changed after this test, and the changed rules have not been tested.
+- Faults left on the scooter: wavy tyre edge, one rack stay that ends in the air, plain glovebox.
+- Making time: scooter 11:24 (no skill 11:39, blender-skills 23:03), valley 15:53 (30:15 with blender-skills; the run without a skill was interrupted, so its time and tokens are less certain).
+- The looks rules were written from faults seen in earlier tries of the same three jobs. A new job would be a harder test.
+
+# Older results, with an earlier version of the method
+
+No pictures and at most a few builds. Same room text and same size checks for both tools.
+
+## Kitchen, both tools
 
 | | Blender 5.3.1 | Sculta 0.5.0 |
 |---|---:|---:|
@@ -59,12 +84,12 @@ All three judges preferred the Blender version each time. They called the Blende
 
 The character is a still model. Its bones, moves and anime look were added later in the web viewer, the same way for both.
 
-## What saved the tokens
+## What saves the tokens
 
-1. Whole brief in the first message, with a correct one-page language guide.
-2. All parts written, and the build started, in the same turn.
+1. Everything needed is on one page; no other guides are read.
+2. All parts written, built and looked at in the same turn.
 3. A checker that lists every fault at once.
-4. No polishing rounds and no pictures in the maker's conversation.
+4. A hard limit of 4 turns and 3 builds, with one picture sheet per build.
 
 ## Limits
 

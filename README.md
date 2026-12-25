@@ -1,44 +1,37 @@
 # one-shot-3d-room
 
-An agent skill that makes a detailed 3D room, outdoor scene, asset or simple character as a GLB file from one brief, in **Sculta** or **Blender**, with very few AI turns.
+An agent skill that makes a detailed 3D asset, character, room or outdoor scene as a GLB file, by writing **Blender** Python code in very few AI turns. **Sculta** works too.
 
-สกิลสำหรับให้ AI สร้างห้อง ฉากวิว สิ่งของ หรือตัวละครอย่างง่ายแบบ 3D เป็นไฟล์ GLB จากโจทย์ครั้งเดียว ใช้ได้ทั้ง **Sculta** และ **Blender** และใช้ token น้อยลงมาก
+สกิลสำหรับให้ AI สร้างสิ่งของ ตัวละคร ห้อง หรือฉากวิวแบบ 3D เป็นไฟล์ GLB ด้วยโค้ด **Blender** โดยใช้จำนวนรอบน้อยมาก จึงใช้ token น้อยลง ใช้กับ **Sculta** ได้ด้วย
 
-![The same kitchen made with Blender and with Sculta, seen from eye level](images/kitchen_eye.jpg)
-![The same two kitchens, close to the island](images/kitchen_island.jpg)
+![The same scooter without a skill, with this skill and with blender-skills](images/scooter_compare.jpg)
 
 ## Results / ผลทดลอง
 
-Tokens for the same study room, made by Claude Opus 5.6:
+Same request, Claude Opus 5.6, Blender 5.3.1. Looks and detail are 0 to 10, the middle score of three AI judges who did not see the names.
 
-| | Normal way / แบบปกติ | This skill / แบบสกิลนี้ | Saved / ลดลง |
+โจทย์เดียวกัน คะแนนความสวยและรายละเอียดเต็ม 10 เป็นค่ากลางจากกรรมการ AI สามคนที่ไม่เห็นชื่อวิธี
+
+| | No skill / ไม่ใช้สกิล | This skill / สกิลนี้ | [blender-skills](https://github.com/arjun988/blender-skills) |
 |---|---:|---:|---:|
-| Sculta 0.5.0 | 1,928,366 | 194,687 | 90% |
-| Blender (5.2.2, then 5.3.1) | 1,665,205 | 223,859 | 87% |
+| Scooter, looks / detail | 7 / 7 | 7.5 / 7.5 | 7.5 / 8 |
+| Scooter, tokens | 931,100 | **495,021** (-47%) | 1,610,555 |
+| Character *, looks / detail | 7.5 / 7 | **7.5 / 8.5** | 6.5 / 6.5 |
+| Character *, tokens | 1,106,584 | **450,677** (-59%) | 2,212,603 |
+| Valley, looks / detail | 7 / 8 | 6.5 / 7 | **8 / 8** |
+| Valley, tokens | 2,262,773 | **594,766** (-74%) | 1,951,162 |
 
-The kitchen in the pictures, both made with this method:
+\* Made with the manual that later became this skill. / ทำด้วยคู่มือก่อนแปลงเป็นสกิล
 
-| | Blender 5.3.1 | Sculta 0.5.0 |
-|---|---:|---:|
-| Looks / ความสวย (0-10) | **8.0** | 7.3 |
-| Detail / รายละเอียด (0-10) | **8.0** | 7.6 |
-| Tokens | 320,721 | **189,482** |
-| Making time / เวลาสร้าง | 10:19 | **8:43** |
-| GLB size / ขนาดไฟล์ | **12.4 MB** | 18.8 MB |
+![The same valley made three ways](images/valley_compare.jpg)
 
-Outside rooms / นอกจากห้อง (looks 0-10, tokens):
+**Good for** single objects and characters. **Weaker for** wide scenery: there it is the cheapest, but the other two looked better. The rules for mountains and grass were changed after this test and are not tested yet.
 
-| | Blender 5.3.1 | Sculta 0.5.0 |
-|---|---:|---:|
-| Valley scene / ฉากหุบเขา | **8**, 219,254 | 6, 517,652 |
-| Scooter / สกูตเตอร์ | **8**, 303,201 | 6, 232,851 |
-| Character, still model / ตัวละคร (โมเดลนิ่ง) | **6**, 266,068 | 5, 486,027 |
+**เหมาะกับ** สิ่งของและตัวละคร **ยังอ่อนกับ** ฉากวิวกว้าง ซึ่งประหยัดที่สุดแต่สวยน้อยกว่าอีกสองวิธี กฎเรื่องภูเขาและหญ้าแก้หลังการทดสอบนี้และยังไม่ได้ทดสอบซ้ำ
 
-![Valley, scooter and character made with Blender (left) and Sculta (right)](images/beyond_rooms.jpg)
+One try each, so small differences can be luck. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
 
-One try per model, scored by AI judges who did not see the tool names. In the normal way the maker could also look at pictures while working. [All numbers and limits](skills/one-shot-3d-room/references/results.md).
-
-ทดลองงานละครั้งเดียว และให้ AI เป็นกรรมการโดยปิดชื่อเครื่องมือ แบบปกติผู้สร้างได้ดูรูประหว่างทำด้วย ตัวเลขจึงเป็นแนวทาง ไม่ใช่ข้อสรุปตายตัว
+ทดลองงานละครั้งเดียว ส่วนต่างเล็ก ๆ จึงอาจเป็นเรื่องบังเอิญ
 
 ## Install / ติดตั้ง
 
@@ -67,10 +60,9 @@ You also need Python 3 with `numpy`, and either [Blender](https://www.blender.or
 | File | Use / ใช้ทำอะไร |
 |---|---|
 | [`SKILL.md`](skills/one-shot-3d-room/SKILL.md) | The method / ขั้นตอนทั้งหมด |
-| `references/brief-template.md` | Brief to fill in / โจทย์แบบเติมช่องว่าง |
-| `references/sculta-language.md` | Sculta on one page / ภาษา Sculta ในหน้าเดียว |
-| `references/example-kitchen.*` | Kitchen brief and sizes / ตัวอย่างโจทย์ห้องครัวและขนาด |
-| `scripts/build_*.py` | Build, and list every fault at once / สร้างและแจ้งจุดผิดทั้งหมดในครั้งเดียว |
+| `scripts/make_blender.py`, `scripts/sheet.py` | Build, list every fault at once, draw the picture sheet / สร้าง แจ้งจุดผิดทั้งหมดในครั้งเดียว และทำแผ่นภาพ |
+| `references/results.md` | Test results / ผลทดสอบ |
+| `references/sculta.md`, `sculta-language.md`, `brief-template.md`, `example-kitchen.*`, `scripts/build_sculta.py` | Only for Sculta / ใช้เฉพาะกับ Sculta |
 | `scripts/check_glb.py` | Check names and sizes / ตรวจชื่อและขนาด |
 | `scripts/count_tokens.py` | Count tokens from Claude Code logs / นับ token |
 

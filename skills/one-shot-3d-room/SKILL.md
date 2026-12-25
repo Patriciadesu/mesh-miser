@@ -1,79 +1,63 @@
 ---
 name: one-shot-3d-room
-description: Make a detailed 3D room, outdoor scene, single asset or stylised character as a GLB file from one brief, written as code in Sculta or Blender Python, with very few AI turns and tokens. Use when asked to build a room, scenery, prop, vehicle or simple character by code, to cut the token cost of AI 3D modelling, or to choose between Sculta and Blender for it.
-example-prompt: Build a cosy old country kitchen as a GLB for my web game. Use as few tokens as you can.
+description: Make a detailed 3D asset, vehicle, stylised character, room or outdoor scene as a GLB file, written as Blender Python (or Sculta) code, in 4 or 5 AI turns, so that it uses far fewer tokens. Use when asked to build a prop, model, character, room or scenery by code, or to cut the token cost of AI 3D modelling.
+example-prompt: Make a classic mint scooter with a tan seat and a small suitcase as a GLB for my game. Use as few tokens as you can.
 ---
 
-# One-shot 3D room, scene or asset
+# A detailed 3D model by code, in few turns
 
-Goal: a detailed, checked `final.glb` in 2 or 3 AI turns. Every turn makes the AI read the whole conversation again, so the number of turns drives the token use. In our tests this method cut a Sculta room from 1.93 million tokens to 0.19 million, and a Blender room from 1.67 to 0.22 million. See [references/results.md](references/results.md) for the numbers and their limits.
+Every turn makes the AI read the whole conversation again, so the number of turns decides the token use, far more than the length of the code. Put the effort into one strong first version.
 
-## 1. Choose the tool
+**These limits win over anything else in the request**, also where it says that you may test, look at pictures or read guides, and also where it asks for the most beautiful result: 4 turns, 3 builds (plus one repair, see below), no other files or guides read, no own preview or trial scripts, no pictures except `sheet.jpg`. This page is complete: do not open the files in `references/` or `scripts/`. Only the user can lift a limit, by asking for more rounds.
 
-| Need | Choose |
-|---|---|
-| Best looks, wood grain, cloth and stone textures | Blender |
-| Land, water, plants, a character's face and hair | Blender (fewer turns and better looks in our tests) |
-| Fewest tokens for rooms and hard objects, small install, fast rebuild | Sculta |
-| Smallest GLB file | It depends: Blender for the kitchen, Sculta for the valley |
+- `TOOL` = `scripts/make_blender.py` in this skill's folder. `FOLDER` = the work folder. `BLENDER` = the Blender 5 program: the path in the request, else on PATH or in the usual install folder. Needs Python 3 with `numpy`.
+- Only when the user asks for **Sculta** instead of Blender: read [references/sculta.md](references/sculta.md) and follow that page.
 
-Follow the user's choice when they name a tool. Blender scored higher on looks in all five optimised tests. Tokens went both ways: Sculta used fewer for the rooms and the scooter, and about twice as many for the valley and the character. Do not promise a saving from the tool alone. The method saves far more than the tool does.
+## The turns
 
-## 2. Set up
+**Turn 1, all calls together in one message:**
+1. Write `FOLDER/spec.json`: one row per item with the asked outer size `[xmin,ymin,zmin,xmax,ymax,zmax]`, `null` where none was asked, `tolerance` in metres (about 0.03 hard parts, 0.06 rounded parts, 0.1 hair, cloth, plants), the triangle limit, and 6 views of the finished thing: two of the whole, then four close views of what people look at first (for a person: face from the front, face three-quarter, hair from behind, waist and skirt). Camera and target in metres, Z up, field of view in degrees. If the request gives no sizes, choose real ones yourself.
+   `{"seat":{"box":[-0.6,-0.2,0.7,0,0.2,0.9],"tolerance":0.06},"cable":{"box":[null,null,null,null,null,null]},"_max_triangles":150000,"_views":[[[2,-2,1.4],[0,0,0.5],35], ...]}`
+2. Write `FOLDER/parts/00_common.py` (materials, helpers) and 4 to 7 part files `10_...`, `20_...` that use only `00_common`. They are joined in name order and share one namespace. Every object name starts with its item name (`seat`, `seat_seam_2`); a piece that hangs over an item's edge belongs to that item.
+3. Build: `python -I TOOL FOLDER --blender BLENDER`
+4. Read `FOLDER/sheet.jpg`, as the last call of the same message.
 
-Requirements: Python 3 with `numpy`, plus one of these:
-- **Sculta** (tested with 0.5.0, needs Node.js): `npm install sculta-3d@0.5.0 --ignore-scripts` in a tools folder. Pass that `node_modules/sculta-3d` folder as `--sculta`, or set `SCULTA_PACKAGE`.
-- **Blender** (tested with 5.3.1): pass the program as `--blender`, or set `BLENDER`.
+Settle sizes and overlaps briefly, then write the code straight into the files. Do not draft it beforehand.
 
-Check that the tool starts before the modelling begins. A setup fault found later costs extra turns.
+**Turn 2, all calls together:** the build lists ALL faults at once with file and line. Fix every one, plus the 3 to 6 flaws that hurt the look most in the sheet: wrong outline, gaps, things that float or poke through, flat or empty areas, bad colours, and for a person the face first. Use side by side edits, not rewrites of whole files. Build and read the sheet again in the same message.
 
-## 3. Write the brief and the size file
+**Turn 3, the look round, always done:** compare each view of the sheet with the request and the list under Good looks. Improve the 4 to 6 weakest places strongly, also where nothing is broken: rebuild a weak part's function rather than nudging numbers. Leave alone what already looks good, above all shared shapes such as the ground and the mountains: a late change there can spoil every view. Build and read the sheet in the same message.
 
-1. Copy [references/brief-template.md](references/brief-template.md) and fill it in: style, one row per item with exact place and size, the parts, the paths and the build command. A finished example is [references/example-kitchen.md](references/example-kitchen.md).
-2. For Sculta, paste all of [references/sculta-language.md](references/sculta-language.md) into the brief. For Blender, paste the Blender notes from the template.
-3. Write the same sizes to `spec.json`, as in [references/example-kitchen.json](references/example-kitchen.json). Give items that are naturally uneven, such as plants and curtains, a larger `tolerance`.
-4. Choose item names in which loose things do not get the name of what they stand on. A cloth hanging over the edge of the island belongs to `island`, not to `island_items`. This one slip cost a full extra turn in our test.
+**Repair, only if turn 3 made something visibly worse:** one more build with `--max-builds 4` that puts right that one thing and nothing else.
 
-If you have helper agents, give the whole brief to one fresh helper in its first message. It then carries no old conversation. If not, follow the brief yourself. The maker must not have to open a guide, because each file read is another turn.
+**Last turn:** the final answer: where `final.glb`, `final.blend` and the parts are, `RESULT ALL PASS` or the fault that is left, and what you know is still weak. The check covers names, sizes and triangles, not looks.
 
-## 4. Make the room in one turn
+## Blender notes
+- The tool starts from an empty scene, then saves `final.blend`, exports `final.glb` and draws the sheet. The parts must not save, export, render, clear the scene, or add lights and cameras.
+- Procedural materials do not survive in a GLB. Use Principled BSDF with plain values, or small images made in the script and packed.
+- Build meshes with bmesh or `from_pydata`, smooth-shaded, with a bevel on hard edges. Join repeated things into one mesh. No `bpy.ops` loops over hundreds of objects. Fixed random seed.
+- Count triangles before you choose the segments: subdivision level 1 makes 4 times as many, level 2 makes 16 times. If there are still too many, use fewer segments or hidden pieces; never put a Decimate modifier on wheels, lamps or body panels, it makes round edges wavy.
+- Useful helpers: loft through cross-sections, tube along a curve with changing radius, surface of revolution, rounded box, tapered lock or leaf, mirror, stitch or screw row along a path, and one function that names, shades and links.
 
-In the first turn, all together:
-1. Write `ROOM/parts/00_common.*` (materials and helpers) and about 7 part files (`10_shell`, `20_...`) that use only `00_common`.
-2. As the last call of the same turn, build:
-
-```
-python -I scripts/build_sculta.py  ROOM spec.json --sculta  PATH/node_modules/sculta-3d
-python -I scripts/build_blender.py ROOM spec.json --blender PATH/blender
-```
-
-The build lists **every** fault in one run, with file and line. Fix all of them with side by side edits and build again in the same turn. The script writes `final.glb` only when everything passes.
-
-`RESULT ALL PASS` means finished. Do not add polishing rounds or pictures unless the user wants better looks more than low token use. The final message of the maker is one line.
-
-## 5. Rules that prevent bad looks
-
-- Let parts that meet overlap by about 5 mm. Continue walls and tiles behind furniture. Nothing floats.
-- Keep glowing parts at strength 2 or less. Stronger ones burn out to white.
-- Show wood, stone and cloth with several close tones and real shapes. Do not scatter single bricks or stones on a plain wall: they look stuck on.
-- Give each picture, plate and book row its own motif.
-- Think through the view from above and from eye level. End rails and trims at a corner or a post, not in the middle of a wall.
-- Blender: procedural materials do not survive in a GLB. Use plain values or packed images, and a fixed random seed.
-
-## 6. When it is not a room
-
-Same method, same one brief. Add these points to the brief.
-
-- **Outdoor scene.** Define one ground height function `h(x,y)` in `00_common`. Make the land from it and stand every item on it, sunk a few centimetres. Paths lie 2 to 4 cm above it. Keep trees and rocks off the path, the water and the buildings. Make cliffs and waterfalls uneven: stacked equal blocks and straight water stripes were the first thing judges marked down.
-- **Single asset.** Give real outer sizes and put small mechanical parts in the brief by name. Ask for curved shields and panels: a flat slab looks unfinished. Every cable must end in a part. Parts that turn (wheels, blades) need their own item name and a known centre.
-- **Character.** Ask for a round crown, hair locks of different lengths, visible brows, lids over the eyes, and folds in the skirt. Model it in a relaxed A-pose with separate item names for head, hair, body, clothes and hanging things. This method gives a still model. Bones, weights, moves and the anime look (two tones and an outline) are a later step in Blender or in the web viewer; Sculta 0.5.0 cannot export bones. Expect a usable draft, not a finished hero character.
-- Set `"_max_triangles"` in `spec.json` when the size matters. A limit written only in the brief cost an extra turn in two tests.
-
-## 7. Check and hand over
-
-1. Confirm `RESULT ALL PASS` and that `final.glb` is there. The check covers names, sizes and places. It does not judge looks.
-2. Open the GLB once in a viewer, outside the maker's conversation. Look for burnt-out lights, gaps and floating things, and tell the user what you see. Put the viewer camera where no tree or wall blocks it.
-3. For the web, add lights in the viewer. If the scene is slow, merge static opaque pieces that share a material: this cut draw calls from 1,079 to 269 in the kitchen test. Keep moving or clickable pieces separate.
-4. If the user wants numbers, run `python -I scripts/count_tokens.py room=helper-log.jsonl` (Claude Code logs only). Report tokens apart from price, because cached tokens cost less.
-
-Deliver `final.glb`, the source parts, the tool version, the number of builds and any visible faults.
+## Good looks
+- The outline decides. Get big shapes right from the side, the front and above, from smooth lofts of 8 or more cross-sections, not from boxes. Then add middle shapes, then small details.
+- Parts that meet overlap by about 5 mm. Nothing floats. Every cable, strap and tube ends in a part. A layer lies 2 to 4 mm above the one below.
+- Give each main material two or three close tones. Metals: metallic 1, roughness 0.15 to 0.35. Glow strength 2 or less.
+- Small details in groups where the eye looks (seams, screws, stitches, rims), quiet areas between them. No equal copies side by side for natural things.
+- Large plain areas look unfinished. Leather, wood, thatch, rock and grass get a small image texture made in the script (256 to 512 px, two or three close tones) or real relief. Keep it soft: a blotchy texture looks like dirt.
+- **Object:** curved panels with visible thickness and rolled edges. Turning parts have their own item and a known centre. A tyre stays a true circle from the side: 96 or more segments, tread only as shallow grooves inside the running surface. A lamp has a rim, a bowl, an inner reflector and a lens. Badges and plates are sunk into the panel, not laid on it.
+- **Room:** walls and tiles run on behind the furniture. Rails and trims end at a corner or a post. Each picture, plate and book row has its own motif. No single bricks scattered on a plain wall.
+- **Outdoor scene:** one ground height function `h(x,y)`; land, paths and every item use it at their own place, sunk a few centimetres, trunks deeper on a slope. Trees in three or more shapes, nothing on the path.
+  - A cliff is one continuous surface: a dense grid pushed in and out by ledges, vertical cracks and noise, coloured by height and slope. Never a wall with separate boulders stuck on; loose rocks only at its foot. Moss and grass lie as a skin on the ledges.
+  - Mountains: a few broad peaks, and on each one real relief in the mesh: 4 to 7 sharp ridge lines that run down from the top, with gullies between them, on a grid of about 10 cm (for a 40 m wide scene), smooth-shaded. Neither needles and flat facets nor round, blurry lumps. Snow lies on the flatter parts and in the gullies with a clear ragged edge, and bare rock shows on the steep parts and ridges. Do not project a texture from above on steep slopes, it smears: colour each vertex by height and slope, or map the image along the slope.
+  - No bare ground: thousands of joined grass blades in clumps, flower groups in drifts, bushes and stones, denser at paths, walls, water and the front of the picture. The blades have nearly the colour of the ground below them; dark blades on light ground look like dirt. Flowers in three or more clear colours, most of them near the building.
+  - Water: colour from deep to shallow in soft steps, foam at the edges and where it falls. A waterfall is one curved sheet with strands of different length, without a kink or a hard colour step. Straw, leaves and tiles are overlapping real pieces of varied length.
+  - Each building gets its own small story near the door: arched frame, climbing plant, lamp, flower box, barrel.
+- **Character:** the face decides, then the hair, then the cloth.
+  - Head: one smooth surface of 24 or more rings; full round cheeks down to mouth height, then a short curve to a small rounded chin; seen from the front the jaw is a soft U, never a long V. Eyes set on the curved face, with lid line and highlights, brows visible.
+  - Hair: 40 or more locks in three layers with smooth S-waves that swing in the same direction, the front and side locks too if the hair is wavy; tapered ends, 16 or more steps along each lock so that no blocks show. They start inside the crown and hide the skull.
+  - Skirt and cape: 14 or more pleats all the way round, also in front, about 1.5 cm deep at the waist and 4 cm at the hem, with rounded ridges, slightly unequal.
+  - Anime cloth has plain clean colours; show it with folds and seams, not with a texture.
+  - A collar or cuff is one closed strip with thickness and an even edge; where two layers meet, the lower one is clearly inside. Nothing cuts through.
+  - Things on a belt touch the cloth and hang on a short visible loop. Hands with separate fingers; body hidden well inside the clothes.
+  - The result is a still model. Bones, moves and the anime outline are a later step.
