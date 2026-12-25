@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mesh-miser",
+  "version": "1.1.1",
+  "description": "Detailed 3D models as GLB files, written as Blender Python or Sculta code in very few AI turns, so that they cost far fewer tokens.",
+  "author": { "name": "Patriciadesu", "url": "https://github.com/Patriciadesu" },
+  "homepage": "https://github.com/Patriciadesu/mesh-miser",
+  "repository": "https://github.com/Patriciadesu/mesh-miser",
+  "keywords": ["blender", "sculta", "3d", "glb", "gltf", "game-assets", "token-usage"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mesh Miser",
+        "shortDescription": "3D models for far fewer tokens",
+        "longDescription": "Builds detailed 3D objects, vehicles, stylised characters, rooms and outdoor scenes as GLB files, written as Blender Python code. The AI writes a strong first version, then checks and improves it in a few turns, so it reads far less than usual. In our test with ChatGPT, three models took 91% fewer tokens than without the skill; the character looked better, the scooter and the valley a little plainer. Needs Blender 5 on your computer.",
+        "developerName": "Patriciadesu",
+        "category": "Creativity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://github.com/Patriciadesu/mesh-miser",
+        "supportURL": "https://github.com/Patriciadesu/mesh-miser/issues",
+        "defaultPrompt": [
+          "Make a classic mint scooter with a tan seat as a GLB for my game.",
+          "Make a cosy kitchen with a window and copper pans as a GLB.",
+          "Make a stylised adult traveller with a cape as a still GLB model."
+        ],
+        "brandColor": "#2F9E77",
+        "brandColorDark": "#7FD6B0",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
