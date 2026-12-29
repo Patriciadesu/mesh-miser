@@ -14,14 +14,14 @@
   <img alt="Works with Claude Code and ChatGPT" src="https://img.shields.io/badge/works_with-Claude_Code_%2B_ChatGPT-e8c07a?style=flat-square">
   <img alt="Blender 5" src="https://img.shields.io/badge/Blender-5-f5792a?style=flat-square&logo=blender&logoColor=white">
   <img alt="Output: GLB" src="https://img.shields.io/badge/output-GLB-5b7cfa?style=flat-square">
-  <img alt="64% fewer tokens in the test" src="https://img.shields.io/badge/tokens-64%25_fewer_in_our_test-7fd6b0?style=flat-square">
+  <img alt="44.90% fewer tokens across three fully logged briefs in 1.2.0" src="https://img.shields.io/badge/tokens-44.90%25_fewer_on_3_briefs-7fd6b0?style=flat-square">
 </p>
 
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
-  <a href="#with-and-without">Results</a> ·
-  <a href="#with-chatgpt">ChatGPT</a> ·
+  <a href="#benchmark-120">Benchmark</a> ·
+  <a href="#with-chatgpt">Earlier ChatGPT test</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#questions">Questions</a> ·
   <a href="README.th.md">ภาษาไทย</a>
@@ -31,7 +31,33 @@
 
 **New in 1.2.0 (v10)** · The skill now asks the agent to check gaps and overlaps where rigid parts meet and report any pairs it could not check. It also gives more precise guidance for straps, cables, recessed details and branching forms.
 
-The examples and benchmark results below come from earlier versions.
+## Benchmark 1.2.0
+
+**44.90% fewer tokens** across the three briefs with complete logs. Both methods passed the final technical checks on all 12 models.
+
+GPT-6.3 Astra ran each brief three times per method at high effort. Totals include revisions, cached input counted once and output. Evaluation is tracked separately.
+
+| Brief | No skill | 1.2.0 | Fewer tokens |
+|---|---:|---:|---:|
+| Character | 3,525,017 | 2,012,935 | 42.90% |
+| Windmill valley | 3,243,986 | 2,102,001 | 35.20% |
+| River village from a reference | 4,948,085 | 2,340,905 | 52.69% |
+| **Three complete briefs** | **11,717,088** | **6,455,841** | **44.90%** |
+| Scooter | 4,044,025 | ≥1,663,014 | Incomplete log |
+
+The first scooter run with the skill lacks a closing record. Its group total is a lower bound, so both scooter groups are excluded from the percentage. Across the other three briefs, cached input fell from 11,331,245 to 6,132,873 tokens and model requests fell from 193 to 105.
+
+**Visual results varied.** The character gained in median realism (7.6 to 8.1) and brief fit (9.2 to 9.3). The river village saved the most tokens but scored lower on both measures.
+
+**River village, trial 2 of 3**
+
+| No skill | With 1.2.0 |
+|:---:|:---:|
+| [![River village, trial 2 of 3 · No skill](benchmarks/1.2.0/views/JB2.jpg)](benchmarks/1.2.0/views/JB2.jpg) | [![River village, trial 2 of 3 · With 1.2.0](benchmarks/1.2.0/views/JT2.jpg)](benchmarks/1.2.0/views/JT2.jpg) |
+
+[Compare all 24 models](benchmarks/1.2.0/) · [Method, scores and evaluation tokens](skills/mesh-miser/references/results.md) · [Per run](benchmarks/1.2.0/runs.csv) · [Per round and differences](benchmarks/1.2.0/rounds.csv)
+
+> The examples and the Claude and ChatGPT comparisons below are from earlier versions. They are separate from the 1.2.0 results above.
 
 ## What it makes
 
@@ -60,7 +86,7 @@ mesh-miser puts the work into a few full turns, and its build tool lists **every
 
 ## With and without
 
-The same three requests, made three ways by Claude. For ChatGPT, see [below](#with-chatgpt). Lower tokens are better, higher scores are better.
+**Earlier versions** · The same three requests, made three ways by Claude. For ChatGPT, see [below](#with-chatgpt). Lower tokens are better, higher scores are better.
 
 <p align="center">
   <img src="images/compare.jpg" alt="Scooter, character and valley, each made with no skill, with mesh-miser and with blender-skills, with tokens and scores" width="100%">
@@ -101,7 +127,7 @@ All numbers, with the two-skill runs: [results.md](skills/mesh-miser/references/
 
 ## With ChatGPT
 
-The same three requests again, made by ChatGPT (GPT-6.3 Astra). **The skill used 91% fewer tokens and 37% less time, but only the character looked better. The scooter and the valley looked worse.**
+**Version 1.0.1** · The same three requests again, made by ChatGPT (GPT-6.3 Astra). **The skill used 91% fewer tokens and 37% less time, but only the character looked better. The scooter and the valley looked worse.**
 
 <p align="center">
   <img src="images/chatgpt_compare.jpg" alt="Scooter, character and valley made by ChatGPT, without a skill and with mesh-miser, with tokens and scores" width="90%">
@@ -121,7 +147,7 @@ The same three requests again, made by ChatGPT (GPT-6.3 Astra). **The skill used
 - **The price falls less than the tokens.** Most of the no-skill tokens are cached re-reading, which costs less. Without those, the skill used 39% fewer.
 - **Probable reason for the looks:** on its own, ChatGPT took about 70 turns per model and kept polishing. With the skill it took 7 to 11.
 - **One try each, scored by AI judges**, so which jobs gain or lose looks may change on another try. The token gap was large in all three.
-- **What to do:** use the skill to save tokens. For a hero object or a wide scene with ChatGPT, work without it or ask for more look rounds. More rounds have not been tested.
+- See the [1.2.0 benchmark](#benchmark-120) for repeated trials and six views of every model.
 
 Details and faults: [results.md](skills/mesh-miser/references/results.md#chatgpt-with-and-without-this-skill).
 
@@ -209,7 +235,7 @@ flowchart LR
 3. **One picture.** Six views on a single sheet, instead of a new screenshot for every question.
 4. **One round for looks.** The weakest places are improved using short rules for objects, rooms, scenery and characters.
 
-The target is four turns. In the tests Claude took six, against 9 to 22 without the skill. ChatGPT took 7 to 11, against 67 to 73.
+The target is four turns. In earlier tests Claude took six, against 9 to 22 without the skill. ChatGPT took 7 to 11, against 67 to 73.
 
 ## What is in the repo
 

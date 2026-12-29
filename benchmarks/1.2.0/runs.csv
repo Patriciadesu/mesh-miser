@@ -1,0 +1,25 @@
+run,brief,method,trial,technical_pass,log,requests,builds,input,cached_input,output,total,realism,brief_fit
+SB1,Scooter,No skill,1,yes,complete,22,4,1315428,1285172,14333,1329761,8.4,9.2
+SB2,Scooter,No skill,2,yes,complete,25,4,1501578,1474812,12378,1513956,8.5,9.4
+SB3,Scooter,No skill,3,yes,complete,21,3,1188745,1166654,11563,1200308,7.9,9.1
+ST1,Scooter,1.2.0,1,yes,partial,9,3,496037,474653,12514,508551,8.1,9.2
+ST2,Scooter,1.2.0,2,yes,complete,12,3,686244,620897,11185,697429,8.1,8.7
+ST3,Scooter,1.2.0,3,yes,complete,8,3,445826,426113,11208,457034,8.2,9.1
+CB1,Character,No skill,1,yes,complete,22,5,1280572,1256227,13316,1293888,8.5,9.2
+CB2,Character,No skill,2,yes,complete,18,3,978789,959105,10617,989406,7.4,9.1
+CB3,Character,No skill,3,yes,complete,21,4,1229743,1203194,11980,1241723,7.6,9.3
+CT1,Character,1.2.0,1,yes,complete,12,4,689961,668568,10757,700718,8.0,9.0
+CT2,Character,1.2.0,2,yes,complete,11,4,646496,623280,12276,658772,8.1,9.3
+CT3,Character,1.2.0,3,yes,complete,11,4,643118,621955,10327,653445,8.3,9.5
+VB1,Windmill valley,No skill,1,yes,complete,22,2,1276073,1251045,16035,1292108,7.6,9.3
+VB2,Windmill valley,No skill,2,yes,complete,18,3,1029392,1004824,11931,1041323,7.4,8.9
+VB3,Windmill valley,No skill,3,yes,complete,14,3,898225,873730,12330,910555,8.2,9.5
+VT1,Windmill valley,1.2.0,1,yes,complete,11,4,674589,649470,14061,688650,8.4,9.2
+VT2,Windmill valley,1.2.0,2,yes,complete,11,4,667146,642279,13934,681080,7.5,8.8
+VT3,Windmill valley,1.2.0,3,yes,complete,12,3,716510,689748,15761,732271,7.8,8.9
+JB1,River village,No skill,1,yes,complete,22,4,1411577,1386713,11039,1422616,7.4,7.3
+JB2,River village,No skill,2,yes,complete,28,4,1857818,1828790,13218,1871036,8.0,8.2
+JB3,River village,No skill,3,yes,complete,28,3,1642794,1567617,11639,1654433,7.5,7.2
+JT1,River village,1.2.0,1,yes,complete,12,4,768961,745360,10341,779302,6.7,7.0
+JT2,River village,1.2.0,2,yes,complete,13,4,843363,820486,11088,854451,7.2,7.1
+JT3,River village,1.2.0,3,yes,complete,12,4,694262,671727,12890,707152,7.8,7.6

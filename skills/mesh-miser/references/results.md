@@ -1,6 +1,64 @@
 # Test results
 
-December 2026. Maker: Claude Opus 5.6, except in the first section. Sculta 0.5.0, Blender 5.3.1 unless stated.
+## Mesh-miser 1.2.0 (v10)
+
+**All 12 models passed the final technical checks with the skill, as did all 12 without it.** Across the three briefs with complete records, the skill used 5,261,247 fewer tokens (44.90%). The largest saving came on the river village, where both visual scores fell.
+
+[Compare all 24 final models](../../../benchmarks/1.2.0/) · [Run data](../../../benchmarks/1.2.0/runs.csv) · [Round data and differences](../../../benchmarks/1.2.0/rounds.csv)
+
+### Creator tokens
+
+Each row sums three runs per method, including fixes and unsuccessful builds. Cached input is a subset of input. Total tokens equal input plus output. Billing depends on the provider's rates.
+
+| Brief | No skill | Of which cached | 1.2.0 | Of which cached | Reduction |
+|---|---:|---:|---:|---:|---:|
+| Character | 3,525,017 | 3,418,526 | 2,012,935 | 1,913,803 | 42.90% |
+| Windmill valley | 3,243,986 | 3,129,599 | 2,102,001 | 1,981,497 | 35.20% |
+| River village | 4,948,085 | 4,783,120 | 2,340,905 | 2,237,573 | 52.69% |
+| **Three complete briefs** | **11,717,088** | **11,331,245** | **6,455,841** | **6,132,873** | **44.90%** |
+| Scooter | 4,044,025 | 3,926,638 | ≥1,663,014 | ≥1,521,663 | Unranked |
+
+**Scooter caveat.** The first skill run (ST1) produced both model files and a final preview. Its log ends after round 3 without the closing response. Recorded usage is a lower bound. Both scooter groups are excluded from the aggregate, including the two complete skill runs.
+
+The reduction is calculated from the sums of the nine runs on each side. Model requests fell from 193 to 105 even as build attempts rose from 31 to 35. Cached reads account for 5,198,372 of the 5,261,247 tokens saved. Output changed little, from 112,105 to 111,435 tokens.
+
+### Blind review
+
+Median scores out of 10 over three final models per cell. Realism is judged within the requested style. Brief fit includes the reference image for the village. The two scores are independent of the technical checks.
+
+| Brief | Realism, no skill | Realism, 1.2.0 | Brief fit, no skill | Brief fit, 1.2.0 |
+|---|---:|---:|---:|---:|
+| Scooter | 8.4 | 8.1 | 9.2 | 9.1 |
+| Character | 7.6 | 8.1 | 9.2 | 9.3 |
+| Windmill valley | 7.6 | 7.8 | 9.3 | 8.9 |
+| River village | 7.5 | 7.2 | 7.3 | 7.1 |
+
+### How the results were collected
+
+- December 2026. GPT-6.3 Astra at high effort, Blender 5.3.1. The [tested skill](https://github.com/Patriciadesu/mesh-miser/blob/d358be0fc40d4abf62967a117d09e66c6f7667bd/skills/mesh-miser/SKILL.md) was identical across all 12 skill runs. The baseline used the same build and inspection scripts without the skill instructions.
+- Within each brief, both methods had the same brief, specifications, tools and six camera views. Only the village used a reference image. Each run began separately. The scooter baseline came from an earlier matching batch. Initial context sizes varied.
+- Final checks covered the GLB and Blender files, required groups and bounds, plus task-specific checks. The scooter had a 150,000-triangle limit, a 3 mm wheel-center tolerance and intersection tests outside a 100 mm hub radius. The character had a 200,000-triangle limit. The village checks included water and boat bounds. A pass applies to the measured requirements only.
+- Three separate AI review roles checked technical compliance, realism and brief fit. The visual reviewers saw anonymous six-view sheets. Each criterion had one reviewer at a time. Small score gaps and three repeats give limited evidence about future runs. No visual cutoff was used.
+- The review covered 48 models across four methods. The 24 results above use that common scoring round. Visual review resumed after an interruption. Both recorded portions are included below. Review usage covers the full 48-model batch and cannot be assigned precisely to these 24 models.
+
+| Evaluation only | Total tokens | Of which cached |
+|---|---:|---:|
+| Realism | 5,411,365 | 5,252,642 |
+| Brief fit | 4,925,354 | 4,817,270 |
+| Technical checks | 743,441 | 711,888 |
+| **Total, excluded from creator tokens** | **11,080,160** | **10,781,800** |
+
+### Reading the CSV files
+
+Run IDs start with S (scooter), C (character), V (windmill valley) or J (river village). B means baseline and T means 1.2.0. The number is a trial index. Trials with the same index did not share a random seed.
+
+In `rounds.csv`, R1 through R5 cover work up to a build and its associated preview request where available. A round can include several model requests. `close` covers remaining work, and `TOTAL` repeats the full run sum. Exclude those summary rows when adding phases. Deltas are skill minus baseline. A blank means a missing phase or a withheld comparison, including all ST1 differences.
+
+---
+
+## Earlier benchmarks
+
+The remaining sections describe older releases. The first comparison used GPT-6.3 Astra and Claude Opus 5.6. Other tests used Claude Opus 5.6, Sculta 0.5.0 and Blender 5.3.1 unless stated.
 
 ## ChatGPT, with and without this skill
 
