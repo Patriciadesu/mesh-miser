@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mesh-miser",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Detailed 3D models as GLB files, written as Blender Python or Sculta code in very few AI turns, so that they cost far fewer tokens.",
   "author": { "name": "Patriciadesu", "url": "https://github.com/Patriciadesu" },
   "homepage": "https://github.com/Patriciadesu/mesh-miser",
@@ -12,7 +12,7 @@
       "interface": {
         "displayName": "Mesh Miser",
         "shortDescription": "3D models for far fewer tokens",
-        "longDescription": "Builds detailed 3D objects, vehicles, stylised characters, rooms and outdoor scenes as GLB files, written as Blender Python code. The AI writes a strong first version, then checks and improves it in a few turns, so it reads far less than usual. In our test with ChatGPT, three models took 91% fewer tokens than without the skill; the character looked better, the scooter and the valley a little plainer. Needs Blender 5 on your computer.",
+        "longDescription": "Builds detailed 3D objects, vehicles, stylised characters, rooms and outdoor scenes as GLB files, written as Blender Python code. The AI writes a strong first version, then checks and improves it in a few turns, so it reads far less than usual. In an earlier test with ChatGPT, three models took 91% fewer tokens than without the skill; the character looked better, the scooter and the valley a little plainer. Needs Blender 5 on your computer.",
         "developerName": "Patriciadesu",
         "category": "Creativity",
         "capabilities": ["Read", "Write"],

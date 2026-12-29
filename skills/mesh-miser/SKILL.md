@@ -8,10 +8,10 @@ example-prompt: Make a classic mint scooter with a tan seat and a small suitcase
 
 Every turn makes the AI read the whole conversation again, so the number of turns decides the token use, far more than the length of the code. Put the effort into one strong first version.
 
-**These limits win over anything else in the request**, also where it says that you may test, look at pictures or read guides, and also where it asks for the most beautiful result: 4 turns, 3 builds (plus one repair, see below), no other files or guides read, no own preview or trial scripts, no pictures except `sheet.jpg`. This page is complete: do not open the files in `references/` or `scripts/`. Only the user can lift a limit, by asking for more rounds.
+**These limits win over anything else in the request**, also where it says that you may test, look at pictures or read guides, and also where it asks for the most beautiful result: 4 turns, 3 builds (plus one repair, see below), no other files or guides read, no own preview or trial scripts, no pictures except `sheet.jpg`. This page is complete: do not open the files in `references/` (except for Sculta, see below) or `scripts/`. Only the user can lift a limit, by asking for more rounds.
 
 - `TOOL` = `scripts/make_blender.py` in this skill's folder. `FOLDER` = the work folder. `BLENDER` = the Blender 5 program: the path in the request, else on PATH or in the usual install folder. Needs Python 3 with `numpy`; if `python` is missing or has no `numpy`, use the one inside Blender's folder (`5.x/python/bin/python`), it has both.
-- Only when the user asks for **Sculta** instead of Blender: read [references/sculta.md](references/sculta.md) and follow that page.
+- Only when the user asks for **Sculta** instead of Blender: read [references/sculta.md](references/sculta.md) and [references/sculta-language.md](references/sculta-language.md) together in one message and follow them; the turns and limits below stay the same.
 
 ## The turns
 
@@ -22,7 +22,7 @@ Every turn makes the AI read the whole conversation again, so the number of turn
 3. Build: `python -I TOOL FOLDER --blender BLENDER`
 4. Look at the picture `FOLDER/sheet.jpg` with your picture tool, as the last call of the same message.
 
-Settle sizes and overlaps briefly, then write the code straight into the files. Do not draft it beforehand.
+For rigid assemblies, before detailing, check critical cross-sections against actual profiles. Derive supports from mating surfaces. Assert signed clearances (positive gap, zero contact, negative penetration) in part code, allowing intentional fits explicitly. For macro views model recessed slots with floors and walls and distinguish turned faces from polished edges by roughness. Recheck affected pairs after edits on exported geometry in the same build turn. Report the worst gap and untested pairs separately from the standard check.
 
 **Turn 2, all calls together:** the build lists ALL faults at once with file and line. Fix every one, plus the 3 to 6 flaws that hurt the look most in the sheet: wrong outline, gaps, things that float or poke through, flat or empty areas, bad colours, and for a person the face first. Use side by side edits, not rewrites of whole files. Build and read the sheet again in the same message.
 
@@ -41,12 +41,13 @@ Settle sizes and overlaps briefly, then write the code straight into the files. 
 
 ## Good looks
 - The outline decides. Get big shapes right from the side, the front and above, from smooth lofts of 8 or more cross-sections, not from boxes. Then add middle shapes, then small details.
-- Parts that meet overlap by about 5 mm. Nothing floats. Every cable, strap and tube ends in a part. A layer lies 2 to 4 mm above the one below.
+- Use scale-aware contacts and clearances. Nothing floats. Keep recesses open through the surrounding skin. Curve cables smoothly into anchors. Fit straps to the supporting surface around corners and into fasteners. Reserve overlap for designed joints or intentionally fused forms.
 - Give each main material two or three close tones. Metals: metallic 1, roughness 0.15 to 0.35. Glow strength 2 or less.
 - Small details in groups where the eye looks (seams, screws, stitches, rims), quiet areas between them. No equal copies side by side for natural things.
 - Large plain areas look unfinished. Leather, wood, thatch, rock and grass get a small image texture made in the script (256 to 512 px, two or three close tones) or real relief. Keep it soft: a blotchy texture looks like dirt.
 - **Object:** curved panels with visible thickness and rolled edges. Turning parts have their own item and a known centre. A tyre stays a true circle from the side: 96 or more segments, tread only as shallow grooves inside the running surface. A lamp has a rim, a bowl, an inner reflector in chrome (not body colour) and a lens. A dial has marks and a needle. Badges and plates are sunk into the panel, not laid on it; knobs sit on a small plate. Spend the detail on what people see first: a deep lamp, a badge, stitched seams, visible wheel links. Check every end in the sheet: columns, cables, stays and mirror stems reach the part that holds them, and no front cover is a flat wedge cut off square.
 - **Room:** walls and tiles run on behind the furniture. Rails and trims end at a corner or a post. Each picture, plate and book row has its own motif. No single bricks scattered on a plain wall.
+- **Organic growth:** From build one, vary profile, opening angle and edge curl by age. For branching relief use a continuous surface with staggered forks and rounded tips. Check one crest becomes two separated by a trough in successive sections. Keep one side of the ground contact visible through varied low and high cover. Treat occlusion as unknown. For requested multi-view verification, fix light direction and track the same surface points in nearby views.
 - **Outdoor scene:** one ground height function `h(x,y)`; land, paths and every item use it at their own place, sunk a few centimetres, trunks deeper on a slope. Trees in three or more shapes, nothing on the path.
   - A cliff is one continuous surface: a dense grid pushed in and out by ledges, vertical cracks and noise, coloured by height and slope. Never a wall with separate boulders stuck on; loose rocks only at its foot. Moss and grass lie as a skin on the ledges.
   - Mountains: the shape stays simple, the detail is in the colour. Each peak is a broad, lopsided cone with nearly straight sides, a clear tip, one or two lower shoulders and 5 to 7 large planes that can be seen in the light, joined by taking the highest value; a perfectly round, smooth cone looks like a toy; small peaks stand in front of large ones. Noise on the shape stays under 4% of the peak's height: more noise, ledges or pushing along the normal looks like melted wax. Paint one large image (2048 px or more) over the range, mapped by x across and by **distance along the slope** upwards, never from above: rock in two or three tones, mottled in patches of many sizes (no long drawn crack lines), one joined snow cap over the top third to half with a crisp ragged lower edge and a few islands below it, a little grass at the foot.

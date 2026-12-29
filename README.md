@@ -29,6 +29,10 @@
 
 ---
 
+**New in 1.2.0 (v10)** · The skill now asks the agent to check gaps and overlaps where rigid parts meet and report any pairs it could not check. It also gives more precise guidance for straps, cables, recessed details and branching forms.
+
+The examples and benchmark results below come from earlier versions.
+
 ## What it makes
 
 <table>
@@ -86,7 +90,7 @@ The same three requests, made three ways by Claude. For ChatGPT, see [below](#wi
 - Three AI judges scored the pictures without seeing which method made them. The table shows the middle score. No people scored them.
 - **Each job was made once per method**, so a small gap can be luck.
 - An earlier valley run, with older looks rules, scored half a point below no skill.
-- The looks rules changed a little after these mesh-miser runs. With Claude, the present rules have only been tested together with blender-skills.
+- The looks rules changed a little after these mesh-miser runs. The Claude tests of those revised rules used blender-skills alongside mesh-miser.
 - The no-skill valley run was interrupted once and then continued.
 - Tokens are the total, including text the AI read again from cache. That is not the same as a price.
 - The pictures come from a web viewer that added the light and the character's ink outline. The GLB has the shapes, colours and textures.
